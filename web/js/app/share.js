@@ -1,3 +1,4 @@
+import { BRAND, drawBrandMark } from "../brand.js";
 import { UI_FONT } from "../typography.js";
 // Share popover: copy a link to the current view, or download a 1600x900 PNG of it with a caption strip.
 import { drawIcon, hasIcon } from "../icons.js";
@@ -29,8 +30,6 @@ export function siteLabel() {
 export const IMG_W = 1600;
 export const IMG_H = 900;
 export const CAPTION_H = 118;
-const SERIF = UI_FONT;
-const SANS = UI_FONT;
 const CREDIT = t("Map data \u00a9 OpenStreetMap contributors");
 
 async function copyText(text) {
@@ -73,7 +72,7 @@ export function composeImage(info, { height = IMG_H } = {}) {
   const mapH = imgH - CAPTION_H;
 
   // --- map ---
-  ctx.fillStyle = "#0f2233";
+  ctx.fillStyle = BRAND.midnight;
   ctx.fillRect(0, 0, IMG_W, mapH);
   const map = document.createElement("canvas");
   map.width = IMG_W;
@@ -88,30 +87,20 @@ export function composeImage(info, { height = IMG_H } = {}) {
 
   // --- caption strip ---
   const y0 = mapH;
-  const g = ctx.createLinearGradient(0, y0, 0, imgH);
-  g.addColorStop(0, "#1f3447");
-  g.addColorStop(1, "#0d1924");
-  ctx.fillStyle = g;
+  ctx.fillStyle = BRAND.midnight;
   ctx.fillRect(0, y0, IMG_W, CAPTION_H);
-  ctx.fillStyle = "#c9a45c";
+  ctx.fillStyle = BRAND.signal;
   ctx.fillRect(0, y0, IMG_W, 3);
-  ctx.fillStyle = "rgba(0,0,0,.6)";
-  ctx.fillRect(0, y0 + 3, IMG_W, 1);
-  ctx.fillStyle = "rgba(236,208,142,.25)";
-  ctx.fillRect(0, y0 + 7, IMG_W, 1);
   const cy = y0 + CAPTION_H / 2 + 3;
 
-  // Emblem + title
-  drawEmblem(ctx, 64, cy, 62);
+  drawBrandMark(ctx, 64, cy, 62);
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#ecd08e";
-  ctx.font = `bold 40px ${SERIF}`;
-  spaced(ctx, 9);
-  ctx.fillText(t("Vietnam").toUpperCase(), 108, cy + 2);
-  spaced(ctx, 0);
-  ctx.fillStyle = "#b9ab88";
-  ctx.font = `italic 17px ${SERIF}`;
-  ctx.fillText(t("Vietnam, the Civ way"), 110, cy + 28);
+  ctx.fillStyle = BRAND.paper;
+  ctx.font = `bold 40px ${UI_FONT}`;
+  ctx.fillText("VNciv", 108, cy + 2);
+  ctx.fillStyle = BRAND.mist;
+  ctx.font = `17px ${UI_FONT}`;
+  ctx.fillText(t("Vietnam strategy atlas"), 110, cy + 28);
 
   // Lens + legend ramp
   const mx = 640;
@@ -119,8 +108,8 @@ export function composeImage(info, { height = IMG_H } = {}) {
   const iconOk = (id) => id && hasIcon(id);
   const lensIcon = lens ? (iconOk(lens.icon) ? lens.icon : null) : "terrain";
   if (lensIcon) drawIcon(ctx, lensIcon, mx + 20, cy - 16, 40, { shadow: true });
-  ctx.fillStyle = "#ecd08e";
-  ctx.font = `24px ${SERIF}`;
+  ctx.fillStyle = BRAND.paper;
+  ctx.font = `24px ${UI_FONT}`;
   spaced(ctx, 1.5);
   ctx.fillText(lens ? t("{name} lens", { name: t(lens.name) }) : t("Terrain"), mx + 50, cy - 8);
   spaced(ctx, 0);
@@ -132,16 +121,16 @@ export function composeImage(info, { height = IMG_H } = {}) {
     ctx.fillRect(rx - 1, ry - 1, rw + 2, rh + 2);
     ctx.fillStyle = rg;
     ctx.fillRect(rx, ry, rw, rh);
-    ctx.font = `14px ${SANS}`;
-    ctx.fillStyle = "#d8cba8";
+    ctx.font = `14px ${UI_FONT}`;
+    ctx.fillStyle = BRAND.mist;
     ctx.textAlign = "left";
     ctx.fillText(t("{value} or less", { value: info.formatValue(lens, 0) }), rx, ry + rh + 18);
     ctx.textAlign = "right";
     ctx.fillText(t("{value} or more", { value: info.formatValue(lens, 1) }), rx + rw, ry + rh + 18);
     ctx.textAlign = "left";
   } else {
-    ctx.font = `15px ${SANS}`;
-    ctx.fillStyle = "#b9ab88";
+    ctx.font = `15px ${UI_FONT}`;
+    ctx.fillStyle = BRAND.mist;
     ctx.fillText(t("Land cover, relief, rivers and resources"), mx + 50, cy + 16);
   }
 
@@ -150,25 +139,25 @@ export function composeImage(info, { height = IMG_H } = {}) {
   ctx.textAlign = "right";
   const sel = info.selection;
   if (sel?.name) {
-    ctx.font = `italic 15px ${SERIF}`;
-    ctx.fillStyle = "#b9ab88";
+    ctx.font = `italic 15px ${UI_FONT}`;
+    ctx.fillStyle = BRAND.mist;
     ctx.fillText(sel.kind === "state" ? t("Province") : t("Town"), rx, cy - 30);
-    ctx.font = `bold 24px ${SERIF}`;
-    ctx.fillStyle = "#f3e6c4";
+    ctx.font = `bold 24px ${UI_FONT}`;
+    ctx.fillStyle = BRAND.paper;
     ctx.fillText(fit(ctx, sel.name, 460), rx, cy - 6);
   }
-  ctx.font = `14px ${SANS}`;
-  ctx.fillStyle = "#b9ab88";
+  ctx.font = `14px ${UI_FONT}`;
+  ctx.fillStyle = BRAND.mist;
   ctx.fillText(CREDIT, rx, cy + 20);
-  ctx.font = `bold 17px ${SERIF}`;
-  ctx.fillStyle = "#c9a45c";
+  ctx.font = `bold 17px ${UI_FONT}`;
+  ctx.fillStyle = BRAND.signal;
   spaced(ctx, 1);
   ctx.fillText(siteLabel(), rx, cy + 42);
   spaced(ctx, 0);
   ctx.textAlign = "left";
 
-  // Thin gold frame around the whole picture
-  ctx.strokeStyle = "rgba(201,164,92,.85)";
+  // Thin frame around the shared image
+  ctx.strokeStyle = BRAND.steel;
   ctx.lineWidth = 2;
   ctx.strokeRect(1, 1, IMG_W - 2, imgH - 2);
   return cv;
@@ -179,60 +168,6 @@ function fit(ctx, text, maxW) {
   let s = text;
   while (s.length > 3 && ctx.measureText(s + "...").width > maxW) s = s.slice(0, -1);
   return s + "...";
-}
-
-/**
- * The studio emblem: a heater shield with a gold border, parchment-white over crimson, split by a gold wave (a river).
- * Original art; no state symbol. (x, y) is the centre, h the height in px. Same shape as the favicon in index.html.
- */
-export function drawEmblem(ctx, x, y, h) {
-  const k = h / 56; // the SVG emblem spans y 4..60 of a 64 box
-  ctx.save();
-  ctx.translate(x - 32 * k, y - 32 * k);
-  ctx.scale(k, k);
-  const shield = (inset) => {
-    const p = new Path2D();
-    const l = 8 + inset, r = 56 - inset, t = 6 + inset, b = 60 - inset * 1.15;
-    p.moveTo(l, t);
-    p.lineTo(r, t);
-    p.lineTo(r, 30);
-    p.bezierCurveTo(r, 30 + 15 * ((r - l) / 48), 32 + 10, b - 4, 32, b);
-    p.bezierCurveTo(32 - 10, b - 4, l, 30 + 15 * ((r - l) / 48), l, 30);
-    p.closePath();
-    return p;
-  };
-  ctx.shadowColor = "rgba(0,0,0,.55)";
-  ctx.shadowBlur = 4;
-  ctx.shadowOffsetY = 1.5;
-  ctx.fillStyle = "#120d06";
-  ctx.fill(shield(0));
-  ctx.shadowColor = "transparent";
-  const gold = ctx.createLinearGradient(0, 6, 0, 60);
-  gold.addColorStop(0, "#f6dc8a");
-  gold.addColorStop(0.5, "#c9a45c");
-  gold.addColorStop(1, "#8a6a2c");
-  ctx.fillStyle = gold;
-  ctx.fill(shield(3));
-  const inner = shield(6.5);
-  ctx.fillStyle = "#b3262e";
-  ctx.fill(inner);
-  ctx.save();
-  ctx.clip(inner);
-  const wave = new Path2D();
-  wave.moveTo(8, 28);
-  wave.bezierCurveTo(14, 31, 20, 31, 32, 28);
-  wave.bezierCurveTo(44, 25, 50, 25, 56, 28);
-  const white = new Path2D(wave);
-  white.lineTo(56, 0);
-  white.lineTo(8, 0);
-  white.closePath();
-  ctx.fillStyle = "#f4ecd8";
-  ctx.fill(white);
-  ctx.strokeStyle = "#e2bf6e";
-  ctx.lineWidth = 2.6;
-  ctx.stroke(wave);
-  ctx.restore();
-  ctx.restore();
 }
 
 /**

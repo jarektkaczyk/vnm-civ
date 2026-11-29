@@ -31,21 +31,22 @@ export function yieldGrid(nation, yields, ranks = null, rankOf = 0) {
 }
 
 // One "value ^ Vietnam value" row. higherIsGood: true / false / null (neutral).
-export function statRow(ic, fallback, label, v, nv, fmt, higherIsGood, note = "") {
+export function statRow(ic, fallback, label, v, nv, fmt, higherIsGood, note = "", year = null) {
   let cmp = "";
   if (v != null && nv != null && nv !== 0) {
     const ratio = v / nv;
     const cls = Math.abs(ratio - 1) < 0.03 || higherIsGood == null ? "" : (higherIsGood ? ratio >= 1 : ratio <= 1) ? "good" : "bad";
     // Within 3% of the national value reads as level: no arrow, no colour (the colour uses the same band).
     const arrow = Math.abs(ratio - 1) < 0.03 ? "\u2248" : ratio > 1 ? "\u25b2" : "\u25bc";
-    cmp = `<span class="cmp ${cls}">${arrow} VN ${fmt(nv)}</span>`;
+    const benchmark = year ? t("VN {year}", { year }) : "VN";
+    cmp = `<span class="cmp ${cls}">${arrow} ${esc(benchmark)} ${fmt(nv)}</span>`;
   }
   return `<div class="stat-row"${note ? ` title="${esc(note)}"` : ""}><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label)}</span><span class="stat-value"><b>${fmt(v)}</b>${cmp}</span>${note ? `<span class="stat-note">${esc(note)}</span>` : ""}</div>`;
 }
 
 // Prosperity rows of a province (NSO yearbook 2025); a row whose value is missing is left out.
-export function amenities(o, n) {
-  const row = (ic, fb, label, v, nv, fmt, good, note) => (v == null ? "" : statRow(ic, fb, label, v, nv, fmt, good, note));
+export function amenities(o, n, year) {
+  const row = (ic, fb, label, v, nv, fmt, good, note) => (v == null ? "" : statRow(ic, fb, label, v, nv, fmt, good, note, year));
   return `
     ${row("l-income", "\u{1f4b0}", t("GRDP per person"), o.gdp_per_capita, n.gdp_per_capita, money, true)}
     ${row("l-income", "\u{1f4b5}", t("Monthly income per person"), o.income, n.income, (x) => (x == null ? "\u2013" : t("{value}/mo", { value: money(x) })), true)}
@@ -99,7 +100,7 @@ export function growthSpan(o, n = null) {
     : t("Population change {period}: {change}", { period, change: p(o.growth) });
   const cls = o.growth >= 0 ? "good" : "bad";
   return ` \u00b7 <span class="growth ${cls}" title="${esc(tip)}">${o.growth >= 0 ? "\u25b2" : "\u25bc"} ${num(Math.abs(o.growth * 100), 1)}%${
-    yrs ? ` <span class="since">${esc(t("since {year}", { year: String(yrs[0]) }))}</span>` : ""}</span>`;
+    yrs ? ` <span class="since">${esc(period)}</span>` : ""}</span>`;
 }
 
 // The count stays bold: the plural text keeps its {n} and the number goes in after escaping.

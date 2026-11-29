@@ -1,4 +1,4 @@
-export const UI_FONT = '"SVN-Product Sans", sans-serif';
+export const UI_FONT = '"Myriad Pro", "SVN-Product Sans", sans-serif';
 
 export async function readyFonts() {
   if (!document.fonts) return;

@@ -4,16 +4,27 @@
 
 The code stays MIT. See [LICENSE](LICENSE). What this map changes, in Vietnamese and English, is [web/CHANGES-FROM-UPSTREAM.md](web/CHANGES-FROM-UPSTREAM.md).
 
-**Live map (after deploy):** [https://vnciv.orangecloud.vn](https://vnciv.orangecloud.vn) · [English](https://vnciv.orangecloud.vn/en/)
+**Explore modern Vietnam through the interface of a hex-grid strategy game.**
 
-VNciv is a visualizer, not a game. It draws today's Vietnam as a hex map: 34 provinces and centrally run cities, public statistics with a citation on every figure, and a national defence panel that does not colour the provinces. Vietnamese is the default. English is at `/en/`.
+Read the terrain, turn on a data lens, and pick a province to see how it compares with the country as a whole. VNciv is a bilingual interactive atlas of Vietnam's 34 provinces and centrally run cities, built around public data and the familiar tools of a strategy map.
 
-## What is on the map
+[Explore the map in Vietnamese](https://vnciv.orangecloud.vn) · [Explore in English](https://vnciv.orangecloud.vn/en/)
 
-- **34 units** in their current names. Đồng Nai, Quảng Ninh and Bắc Ninh are centrally run cities under the 2026 resolutions. Hoàng Sa is shown with Đà Nẵng and Trường Sa with Khánh Hòa. There is no 63-province view.
-- **Lenses** from the NSO Statistical Yearbook 2025 appendix (34 provinces), PCI 2025 sub-indices and ranking groups (no overall score), and hex layers for WorldPop, land cover, elevation and typhoons.
-- **Twelve advisors** with modern roles, including a national defence panel (spending, personnel, the SIPRI series, the 2019 white paper link).
-- **Encyclopedia** with the publisher, table, URL and SHA-256 of each source file.
+![VNciv strategy atlas showing the hex map of Vietnam](web/brand/social-en.jpg)
+
+## Explore the map
+
+- **Read the terrain.** Zoom from the national map into a province, then switch on roads, railways, ports, and airports to see how settlements connect.
+- **Change the lens.** Compare population density, income, or forest cover across provinces. Explore PCI 2025 sub-indices, or switch to hex-level elevation, land cover, population, and typhoon layers.
+- **Consult the advisors.** Open one of twelve advisor views to compare regions and explore economic, demographic, infrastructure, or environmental indicators. The national defence briefing covers spending and personnel at the national level.
+- **Follow the evidence.** Open the encyclopedia to find each dataset's publisher, source table, URL, and file checksum.
+
+## First map session
+
+1. **Find a place.** Search for Hà Nội or click its name on the map to open its panel and zoom to the city.
+2. **Compare a figure.** Look for the year next to the national value in the province panel. Both figures use that year.
+3. **Change the view.** Open the lens picker or switch on a map layer. Try **Animations → Typhoons** to explore a timeline.
+4. **Keep the view.** Use **Share** for a link or image, or open **Map guide** for the full walkthrough.
 
 ## Run it
 
@@ -34,6 +45,10 @@ uv run python scripts/linkcheck.py
 `pipeline check` fails if a string is missing in either language, if court language from the blocked list appears under `web/`, or if a file exceeds the Workers Static Assets limits.
 
 Deploy notes are in [docs/DEPLOY.md](docs/DEPLOY.md). This repository does not deploy by itself.
+
+## Brand assets
+
+The [brand guide](docs/brand/README.md) includes the mark, lockups, social cards and palette.
 
 ## Credits
 

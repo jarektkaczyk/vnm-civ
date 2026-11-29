@@ -1,10 +1,19 @@
-// Keyboard and mouse cheat sheet.
+// Step-by-step map guide and keyboard reference.
 import { icon } from "../ui/icon.js";
 import { t } from "../i18n.js";
 import { esc } from "../format.js";
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
 const MOD = isMac ? "Cmd" : "Ctrl";
+
+const GUIDE = [
+  [t("Move around the map"), t("Drag to move. Scroll or pinch to zoom. On a phone, swipe the bottom toolbar to see more tools.")],
+  [t("Find a place"), t("Type a name such as Hà Nội in Search, or click a place name on the map. The map zooms in and opens its information panel.")],
+  [t("Compare province and national figures"), t("Open a province panel and look for VN next to an indicator. The displayed year applies to both the province and the national figure.")],
+  [t("Change the map layers"), t("Open the lens picker to compare income, population density or forest cover. In Map layers, turn on Cross-border rivers to trace the Red and Mekong rivers.")],
+  [t("Play a time series"), t("Open Animations, switch on Typhoons, then use the timeline to play, pause or jump to a date.")],
+  [t("Share a view or check its sources"), t("Use Share to copy the current view or save an image. Open the Almanac for definitions, years and sources.")],
+];
 
 const ROWS = [
   [t("Move"), [
@@ -35,11 +44,16 @@ export function initHelp() {
   let restore = null;
   card.innerHTML = `
     <button class="icon-btn help-close" data-close aria-label="${esc(t("Close help"))}">${icon("close", "\u2715", { size: 13 })}</button>
-    <h2 id="help-title">${icon("help", "?", { size: 22 })}<span>${esc(t("Controls"))}</span></h2>
-    <div class="help-cols">${ROWS.map(([title, rows]) => `
+    <h2 id="help-title">${icon("help", "?", { size: 22 })}<span>${esc(t("How to use the map"))}</span></h2>
+    <ol class="map-guide">${GUIDE.map(([title, text]) =>
+      `<li><strong>${esc(title)}</strong><p>${esc(text)}</p></li>`).join("")}</ol>
+    <details class="help-shortcuts">
+      <summary>${esc(t("Keyboard shortcuts"))}</summary>
+      <div class="help-cols">${ROWS.map(([title, rows]) => `
       <section><h3>${esc(title)}</h3>${rows.map(([keys, what]) => `
         <div class="help-row"><span class="keys">${keys.map((k) => `<kbd>${esc(k)}</kbd>`).join("")}</span><span>${esc(what)}</span></div>`).join("")}
       </section>`).join("")}</div>
+    </details>
     <p class="help-foot">${esc(t("The link in the address bar always reopens this exact view."))}
       ${esc(t("Open the {almanac} for what every number means.")).replace("{almanac}", `<b>${esc(t("Almanac"))}</b>`)}</p>`;
 
@@ -54,8 +68,7 @@ export function initHelp() {
   });
   modal.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
-    // Keep Tab inside the dialog: the close button and the source link.
-    const f = [...card.querySelectorAll("button, a[href]")];
+    const f = [...card.querySelectorAll("button, summary, a[href]")].filter((el) => el.getClientRects().length);
     const i = f.indexOf(document.activeElement);
     e.preventDefault();
     f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length]?.focus();
@@ -66,7 +79,8 @@ export function initHelp() {
       if (!modal.hidden) return;
       restore = document.activeElement;
       modal.hidden = false;
-      card.querySelector("[data-close]").focus();
+      card.scrollTop = 0;
+      card.querySelector("[data-close]").focus({ preventScroll: true });
     },
     close,
     toggle() { modal.hidden ? this.open() : close(); },

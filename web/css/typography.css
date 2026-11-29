@@ -28,7 +28,7 @@
 }
 
 :root {
-  --sans: "SVN-Product Sans", sans-serif;
+  --sans: "Myriad Pro", "SVN-Product Sans", sans-serif;
   --serif: var(--sans);
   --fs-1: 12px;
   --fs-2: 14px;

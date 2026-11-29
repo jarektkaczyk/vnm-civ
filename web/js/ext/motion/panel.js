@@ -1,7 +1,7 @@
 // The Animations button in the lens dock (right after the Map button) and its panel: the motion layers ("On the
 // map", switches kept in layers= through app.ui.setMapToggle) and the time-lapse lenses ("Over time", a pick shows
 // that lens and its clock). The motion layers register their toggles with menu: false, so the Map menu leaves them
-// out. The badge counts the animations that are on (the motion layers plus a time-lapse lens shown).
+// out. The button announces the number of enabled animations.
 import { t } from "../../i18n.js";
 import { esc } from "../../format.js";
 import { icon, glyph as lensGlyph } from "../../ui/icon.js";
@@ -67,7 +67,7 @@ export function installPanel(app) {
     const n = count();
     btn.classList.toggle("active", n > 0);
     btn.setAttribute("aria-label", n ? `${t("Animations")} (${n})` : t("Animations"));
-    btn.innerHTML = `${glyph("animations", 15)}<span>${esc(t("Animations"))}</span>${n ? `<b class="ml-count">${n}</b>` : ""}`;
+    btn.innerHTML = `${glyph("animations", 15)}<span>${esc(t("Animations"))}</span>`;
     if (pop.hidden) return;
     const focused = document.activeElement?.closest?.("[data-anim]")?.dataset.anim;
     const tg = toggles();
@@ -109,7 +109,7 @@ export function installPanel(app) {
       const r = lensRows().find((x) => x.lens === id);
       if (r) app.setLens(lensOn(r) ? null : r.lens);
     }
-    render();
+    close();
   };
   // Esc closes the panel first, wherever the focus is (capture phase: before main's keys and the active mode).
   document.addEventListener("keydown", (e) => {

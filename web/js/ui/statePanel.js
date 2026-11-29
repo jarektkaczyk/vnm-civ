@@ -18,6 +18,7 @@ function capitalsText(capitals) {
 export function openStatePanel(idx, ctx) {
   const { w, nation } = ctx;
   const n = nation.nation;
+  const year = Number.isInteger(nation.year) ? nation.year : null;
   const geo = w.raw.states[idx] || {};
   // states.json is in the same order as world.json states; fall back to matching by fips.
   let st = ctx.states?.[idx];
@@ -50,7 +51,7 @@ export function openStatePanel(idx, ctx) {
     headExtra: hasEcon ? popLine(st, growthSpan(st, n)) : "",
     sections: [
       st.yields && { title: t("Output \u00b7 rank among provinces"), html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
-      hasEcon && { title: t("Prosperity"), html: amenities(st, n) + gdpRow(st) },
+      hasEcon && { title: year ? t("Compared with Viet Nam in {year}", { year }) : t("Prosperity"), html: amenities(st, n, year) + gdpRow(st) },
       st.jobs && Object.keys(st.jobs).length && { title: t("Top industries \u00b7 workers by sector"), html: industries(st, nation, 8) },
       { title: t("Biggest towns"), html: cityRows },
     ],

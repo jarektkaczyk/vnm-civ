@@ -53,3 +53,9 @@ VNciv là bản fork của [vnm-civ](https://github.com/jarektkaczyk/vnm-civ) (M
 - **Navigation / Điều hướng.** The search field moves into the header on phones and tablets and retains its translated hint and magnifier. The bottom toolbar uses equal touch targets and snaps as it scrolls. On desktop, the active thematic lens has its own visual treatment and the layer menu reports the toggle count through its accessible label. The capital marker is a simple diamond.
 - **Cards / Thẻ.** KPI cards, legend controls and province rows use consistent spacing. In the mobile province sheet, a metric label takes the full row, with the province value below it and the national comparison aligned to the right. The header and toolbar account for device safe areas.
 - **Cross-border rivers / Sông xuyên biên giới.** An optional map layer highlights the Red River (including the Đà tributary) and the Lancang–Mekong system. Its overview sketches the upstream paths and explains their relationship to Vietnam's deltas. The traces are generalized from the existing Natural Earth source.
+
+## Brand and map guidance / Nhận diện và hướng dẫn
+
+- **Identity.** A route-in-a-hex mark, a navy and lime shell and matching Vietnamese and English social cards. Myriad Pro is preferred when installed, with the existing Vietnamese-capable font available on every device.
+- **Map guide and controls.** A six-step guide is available from the toolbar. The animation menu and timeline now occupy separate viewport panels on desktop and mobile.
+- **City selection and comparisons.** Whole-city banners open the full city statistics and frame its boundaries. Province comparisons label the year of the national benchmark and show both endpoints of population growth.
