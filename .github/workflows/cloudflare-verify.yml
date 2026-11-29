@@ -1,0 +1,47 @@
+name: Verify VNciv on Cloudflare
+
+on:
+  push:
+    branches: [chatgpt/vnciv-deploy]
+    paths: [.github/workflows/cloudflare-verify.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'sycu8/vnciv'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 82d61e921ff0f66ed1b01ccb10f028fa100a8648
+          persist-credentials: false
+      - name: Check production routes and release assets
+        shell: bash
+        run: |
+          site=https://vnciv.orangecloud.vn
+          work="$(mktemp -d)"
+          failed=0
+          for entry in '/|web/index.html|vi' '/en/|web/en/index.html|en' '/data/transboundary-rivers.json|web/data/transboundary-rivers.json|' '/js/ext/rivers/index.js|web/js/ext/rivers/index.js|' '/css/vnciv.css|web/css/vnciv.css|'; do
+            IFS='|' read -r route expected language <<< "$entry"
+            rm -f "$work/body"
+            curl_exit=0
+            response="$(curl --silent --show-error --location --max-time 20 --proto '=https' --proto-redir '=https' --output "$work/body" --write-out '%{http_code} %{content_type}' "$site$route?release=$(git rev-parse HEAD)")" || curl_exit=$?
+            result="mismatch"
+            if [[ $curl_exit != 0 ]]; then
+              result="connection error ($curl_exit)"
+            elif [[ $response == 200* ]] && cmp -s "$work/body" "$expected"; then
+              result="exact match"
+            elif [[ $response == 200* && -n $language ]] &&
+                 grep -Fq "<html lang=\"$language\">" "$work/body" &&
+                 grep -Fq 'id="map"' "$work/body" &&
+                 grep -Fq 'svn-product-sans-regular.woff2' "$work/body"; then
+              result="VNciv release markers match"
+            fi
+            if [[ $result != *match* || $result == mismatch ]]; then failed=1; fi
+            printf '%s\n' "- `$route` · $response · $result" >> "$GITHUB_STEP_SUMMARY"
+            printf '::notice title=Production route %s::%s · %s\n' "$route" "$response" "$result"
+          done
+          exit "$failed"
