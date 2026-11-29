@@ -1,3 +1,4 @@
+import { UI_FONT } from "./typography.js";
 // Derived, render-ready data computed once from world.json (+ lens colours on demand).
 // Works with world.json v2 (water / relief / cover / pct / tables) and falls back to v1 (`terrain` codes).
 import { makeGrid, hash01 } from "./hex.js";
@@ -240,7 +241,7 @@ function labelPoints(lbl) {
 /** True when two labels collide by the test map.js uses to drop a label (axis-aligned boxes of the rotated text). */
 function labelsOverlap(p, q) {
   const box = (l) => {
-    const tw = l.size * (l.text.length * 0.78 + LABEL_SPACING * (l.text.length - 1)), th = l.size * 0.8;
+    const tw = l.size * labelEm(l.text), th = l.size;
     const c = Math.abs(Math.cos(l.angle)), sn = Math.abs(Math.sin(l.angle));
     const bw = (tw * c + th * sn) / 2, bh = (tw * sn + th * c) / 2;
     return [l.x - bw, l.y - bh, l.x + bw, l.y + bh];
@@ -324,9 +325,6 @@ function computeStateLabels(w, zones = []) {
       const ux = Math.cos(ang), uy = Math.sin(ang);
       return 3.46 * Math.sqrt(Math.max(vxx * uy * uy - 2 * vxy * ux * uy + vyy * ux * ux, 0)) + grid.W;
     };
-    const depth = (dist[a] + 0.7) * 2 * grid.H; // how thick the state is at the anchor
-    // Keep the published Polish spelling. Uppercase display text made the accents and the
-    // stroke of uppercase L-with-stroke too easy to lose at the national overview scale.
     const name = states[s].name;
     // Try the PCA angle (slightly preferred), horizontal and halfway; keep the largest text that stays inside.
     const tries = [angle, 0, angle / 2].filter((t, k, arr) => arr.findIndex((u) => Math.abs(u - t) < 0.03) === k);
@@ -340,20 +338,14 @@ function computeStateLabels(w, zones = []) {
       }
       return pick;
     };
-    let pick = bestFit(name);
-    // Names that cannot be set at a readable size fall back to the postal code (capped, so it stays modest).
-    if (pick.size < 18 && states[s].abbr) {
-      pick = bestFit(states[s].abbr);
-      pick.size = Math.min(pick.size, 40);
-    }
-    labels.push({ state: s, text: pick.text, x: pick.x, y: pick.y, angle: pick.angle, size: pick.size, depth: dist[a] });
-    retry.push({ index: labels.length - 1, s, a, name, bestFit, full: pick.text === name });
+    const pick = bestFit(name);
+    labels.push({ state: s, text: name, x: pick.x, y: pick.y, angle: pick.angle, size: pick.size, depth: dist[a] });
+    retry.push({ index: labels.length - 1, s, a, name, bestFit });
   }
-  // A full name that would cover a capital's banner (Lubelskie over Lublin) moves to the deepest other anchor that
-  // keeps it clear of every banner and every other name, if it stays readable there (18 km, 60% of its size).
+  // Relocate a name that would cover a banner when an alternate anchor still fits the name.
   for (const r of retry) {
     const lbl = labels[r.index];
-    if (!r.full || !labelHitsBanner(lbl, zones)) continue;
+    if (!labelHitsBanner(lbl, zones)) continue;
     const others = labels.filter((_, k) => k !== r.index);
     const cands = [];
     for (let i = 0; i < n; i++) if (owner[i] === r.s && dist[i] > 0 && i !== r.a) cands.push(i);
@@ -369,21 +361,16 @@ function computeStateLabels(w, zones = []) {
   return labels;
 }
 
-// State-name letter spacing (fraction of the font size); map.js draws with the same values.
-export const LABEL_FONT = '"Be Vietnam Pro", "Segoe UI", system-ui, sans-serif';
-export const LABEL_SPACING = 0.08;
 let measureCtx = null;
-/** Width of `text` in em at LABEL_FONT with LABEL_SPACING between letters (falls back to an estimate). */
+const labelWidths = new Map();
 function labelEm(text) {
-  try {
-    measureCtx ??= document.createElement("canvas").getContext("2d");
-    measureCtx.font = `100px ${LABEL_FONT}`;
-    let wsum = 0;
-    for (const ch of text) wsum += measureCtx.measureText(ch).width;
-    return wsum / 100 + LABEL_SPACING * (text.length - 1);
-  } catch {
-    return text.length * 1.02;
-  }
+  if (labelWidths.has(text)) return labelWidths.get(text);
+  if (typeof document === "undefined") return text.length * 0.58;
+  measureCtx ??= document.createElement("canvas").getContext("2d");
+  measureCtx.font = `700 100px ${UI_FONT}`;
+  const width = measureCtx.measureText(text).width / 100;
+  labelWidths.set(text, width);
+  return width;
 }
 
 // Fit `text` on a baseline through hex `a` at angle `ang`, staying inside state `s`: walk the baseline (and

@@ -1,3 +1,4 @@
+import { UI_FONT } from "../../../typography.js";
 // Canvas scatter plot: hover, click, drag-rectangle brushing, size-by and colour-by. No pan or zoom.
 //
 // createScatter(host, opts) -> {update(opts), setHot(key), setSelected(Set|null), destroy()}
@@ -72,7 +73,7 @@ export function createScatter(host, opts) {
     // frame
     c.fillStyle = "rgba(0,0,0,.22)";
     c.fillRect(M.l, M.t, W - M.l - M.r, H - M.t - M.b);
-    c.font = "10px -apple-system, 'Segoe UI', system-ui, sans-serif";
+    c.font = `10px ${UI_FONT}`;
     c.textBaseline = "middle";
     c.strokeStyle = "rgba(201,164,92,.13)";
     c.fillStyle = "rgba(232,220,192,.62)";
@@ -94,7 +95,7 @@ export function createScatter(host, opts) {
     }
     // axis titles
     c.fillStyle = "rgba(236,208,142,.9)";
-    c.font = "11px 'Palatino Linotype', Palatino, Georgia, serif";
+    c.font = `11px ${UI_FONT}`;
     c.textAlign = "center";
     c.fillText(sx.log ? t("{label} (log)", { label: o.x?.label || "" }) : o.x?.label || "", (M.l + W - M.r) / 2, H - 9);
     c.save();
@@ -110,7 +111,7 @@ export function createScatter(host, opts) {
     c.setLineDash([4, 4]);
     c.strokeStyle = "rgba(236,208,142,.45)";
     c.fillStyle = "rgba(236,208,142,.75)";
-    c.font = "10px -apple-system, system-ui, sans-serif";
+    c.font = `10px ${UI_FONT}`;
     for (const rl of o.refLines || []) {
       const [x0, x1] = sx.domain;
       const N = 24;
@@ -198,7 +199,7 @@ export function createScatter(host, opts) {
   // Point labels, in priority order (o.labels), placed greedily: each tries right, left, above and below its dot
   // and is skipped when every spot overlaps a label already placed, a labelled dot, or the plot's edge.
   function drawLabels(c) {
-    c.font = "600 10px -apple-system, system-ui, sans-serif";
+    c.font = `600 10px ${UI_FONT}`;
     c.textAlign = "left";
     c.textBaseline = "middle";
     const byKey = new Map(pts.map((q) => [q.p.key, q]));

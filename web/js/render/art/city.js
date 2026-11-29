@@ -1564,7 +1564,7 @@ export function drawCityTile(ctx, city, x, y, R, opts = {}) {
 }
 
 /** The marker used for a city at small zoom: a neutral cream-and-bronze disc on a dark rim (so dots never read as
- *  state-coloured confetti or as resources), ringed for big cities; a gold crown for the capital. */
+ *  state-coloured confetti or as resources), ringed for big cities; a gold diamond for the capital. */
 export function drawCityDot(ctx, x, y, R, { Rpx, s, capital = false, population = 0 }) {
   const big = population >= 4e5;
   const r = Math.max((big ? 2.8 : 2.1) / s, R * (Rpx < 9 ? (big ? 0.34 : 0.27) : 0.19));
@@ -1592,10 +1592,9 @@ export function drawCityDot(ctx, x, y, R, { Rpx, s, capital = false, population 
   if (capital) drawCapitalLandmark(ctx, x, y - r * 0.05, r * 4.2, { s });
 }
 
-/** The capital marker used with dots: a small gold crown (the full tile has the civic square instead). */
+/** The capital marker used with dots: a small gold diamond (the full tile has the civic square instead). */
 export function drawCapitalLandmark(ctx, x, y, R, { s = 1 } = {}) {
-  ctx.beginPath();
-  star(ctx, x, y, Math.max(R * 0.2, 3.2 / s));
+  capitalDiamond(ctx, x, y, Math.max(R * 0.2, 3.2 / s));
   ctx.fillStyle = "#ffe08a";
   ctx.fill();
   ctx.strokeStyle = "rgba(60,40,0,.85)";
@@ -1603,16 +1602,12 @@ export function drawCapitalLandmark(ctx, x, y, R, { s = 1 } = {}) {
   ctx.stroke();
 }
 
-/** A small three-pointed crown (the capital's mark on dots and banners). */
-function star(ctx, x, y, r) {
-  const b = y + r * 0.62, t = y - r * 0.78, m = y - r * 0.05;
+/** Draw the geometric capital mark shared by the city dot and banner. */
+export function capitalDiamond(ctx, x, y, r) {
   ctx.beginPath();
-  ctx.moveTo(x - r, b);
-  ctx.lineTo(x - r, t + r * 0.25);
-  ctx.lineTo(x - r * 0.5, m);
-  ctx.lineTo(x, t);
-  ctx.lineTo(x + r * 0.5, m);
-  ctx.lineTo(x + r, t + r * 0.25);
-  ctx.lineTo(x + r, b);
+  ctx.moveTo(x, y - r);
+  ctx.lineTo(x + r, y);
+  ctx.lineTo(x, y + r);
+  ctx.lineTo(x - r, y);
   ctx.closePath();
 }

@@ -1,3 +1,4 @@
+import { UI_FONT } from "../../typography.js";
 // Sites on hexes: military installations as forts, restricted ground (the big training and test ranges), wonder
 // tiles (national parks, research universities, landmarks), protected land around big parks, and wonder plaques.
 // All original art drawn in code; painted once per (kind, size bucket) into sprites (render/art/sprites.js) and
@@ -1499,7 +1500,7 @@ const MOTIF_PAINT = {
 
 // --- plaques --------------------------------------------------------------------------------------------------------
 
-const PLAQUE_FONT = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
+const PLAQUE_FONT = UI_FONT;
 
 /**
  * A name plate centred under (x, y) in screen css px (call with a screen transform): dark bronze plate, gold rim, the
@@ -1512,7 +1513,7 @@ export function drawPlaque(ctx, text, x, y, { kind = "landmark", sub = "", scale
   const tw = ctx.measureText(text).width;
   let sw = 0;
   if (sub) {
-    ctx.font = `${fs2.toFixed(1)}px -apple-system, system-ui, sans-serif`;
+    ctx.font = `${fs2.toFixed(1)}px ${UI_FONT}`;
     sw = ctx.measureText(sub).width;
   }
   const w = Math.max(tw, sw) + 14 * scale, h = (sub ? 27 : 16) * scale;
@@ -1540,7 +1541,7 @@ export function drawPlaque(ctx, text, x, y, { kind = "landmark", sub = "", scale
   ctx.fillStyle = "#f6e7bf";
   ctx.fillText(text, x, y0 + 8.4 * scale);
   if (sub) {
-    ctx.font = `${fs2.toFixed(1)}px -apple-system, system-ui, sans-serif`;
+    ctx.font = `${fs2.toFixed(1)}px ${UI_FONT}`;
     ctx.fillStyle = "#c9b98f";
     ctx.fillText(sub, x, y0 + 19.6 * scale);
   }

@@ -40,7 +40,7 @@ export function statRow(ic, fallback, label, v, nv, fmt, higherIsGood, note = ""
     const arrow = Math.abs(ratio - 1) < 0.03 ? "\u2248" : ratio > 1 ? "\u25b2" : "\u25bc";
     cmp = `<span class="cmp ${cls}">${arrow} VN ${fmt(nv)}</span>`;
   }
-  return `<div class="stat-row"${note ? ` title="${esc(note)}"` : ""}><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label)}</span><span><b>${fmt(v)}</b>${cmp}</span>${note ? `<span class="stat-note">${esc(note)}</span>` : ""}</div>`;
+  return `<div class="stat-row"${note ? ` title="${esc(note)}"` : ""}><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label)}</span><span class="stat-value"><b>${fmt(v)}</b>${cmp}</span>${note ? `<span class="stat-note">${esc(note)}</span>` : ""}</div>`;
 }
 
 // Prosperity rows of a province (NSO yearbook 2025); a row whose value is missing is left out.
@@ -83,7 +83,7 @@ export function industries(o, nation, limit = 0) {
 
 export const gdpRow = (o) =>
   o.gdp != null
-    ? `<div class="stat-row"><span class="sl">${icon("y-gold", "\u{1f4b0}", { size: 14 })}${esc(t("GRDP"))}${o.gdp_year ? ` (${esc(o.gdp_year)})` : ""}</span><span><b>${money(o.gdp)}</b>${
+    ? `<div class="stat-row"><span class="sl">${icon("y-gold", "\u{1f4b0}", { size: 14 })}${esc(t("GRDP"))}${o.gdp_year ? ` (${esc(o.gdp_year)})` : ""}</span><span class="stat-value"><b>${money(o.gdp)}</b>${
         o.population ? `<span class="cmp">${esc(t("{value} per person", { value: money(o.gdp / o.population) }))}</span>` : ""}</span></div>`
     : "";
 
@@ -159,7 +159,7 @@ export function installSheetSwipe(onClose) {
   const panel = panelEl();
   let start = null;
   panel.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "mouse" || !matchMedia("(max-width: 700px)").matches) return;
+    if (e.pointerType === "mouse" || !matchMedia("(max-width: 768px)").matches) return;
     // Only from the grip/head, or anywhere while the sheet is scrolled to the top.
     const fromHead = e.target.closest(".sheet-grip, .cp-head");
     if (!fromHead && panel.scrollTop > 0) return;

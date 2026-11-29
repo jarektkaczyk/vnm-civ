@@ -21,6 +21,8 @@ import { initShare } from "./app/share.js";
 import { initHelp } from "./app/help.js";
 import { t, ROOT } from "./i18n.js";
 
+import { readyFonts } from "./typography.js";
+
 const { drawStatic, drawOverlay, drawStateLabels, OCEAN_BG } = mapRender;
 
 // Proper names that carry English words (resource and port names) are shown in the page language
@@ -62,7 +64,7 @@ async function main() {
   initLangSwitch(); // before the data loads, so the EN | PL links keep the view from the first click
   const [world, cities, nation, lenses, resources, statesData] = await Promise.all([
     loadJSON("world"), loadJSON("cities"), loadJSON("nation"),
-    loadJSON("lenses", true), loadJSON("resources", true), loadJSON("states", true),
+    loadJSON("lenses", true), loadJSON("resources", true), loadJSON("states", true), readyFonts(),
   ]);
   const metros = null, powiaty = null; // no metro areas or second-level units in this build
   const lensFile = lenses && Array.isArray(lenses.lenses) ? lenses : { vintage: "", groups: [], lenses: [] };
@@ -90,11 +92,11 @@ async function main() {
   const overlays = []; // app.registerOverlay(), sorted by z
   // The province names are drawn per frame, so that a name that does not fit on the screen is skipped, not cut.
   overlays.push({
-    id: "state-labels", z: 94, space: "screen",
+    id: "state-labels", z: 100, space: "screen",
     draw(ctx, cam) {
       const v = cam.view();
       drawStateLabels(ctx, { x0: v.x0, y0: v.y0, s: cam.scale, cssW: cam.w, cssH: cam.h }, w, w.grid.R * cam.scale,
-        { x0: 6, y0: 46, x1: cam.w - 6, y1: cam.h - 6 });
+        visibleArea(), hits);
     },
   });
   const staticLayers = []; // app.registerStaticLayer(), sorted by z (stable): drawn inside the cached static map
@@ -471,21 +473,17 @@ async function main() {
     requestDraw();
   }
   // `docks`: true = the docks as they are now, false = none, or a dockState()-shaped object.
-  const cssPx = (name, fallback) => {
-    const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
-    return Number.isFinite(v) ? v : fallback;
-  };
   function visibleArea(panelOpen = panelShown(), docks = true) {
     const d = docks === true ? dockState() : docks || NO_DOCKS;
-    const top = cssPx("--topbar-h", TOPBAR_H);
-    const score = cssPx("--score-h", 96);
+    const top = document.getElementById("topbar").offsetHeight || TOPBAR_H;
+    const score = document.getElementById("scorecard").offsetHeight;
+    const rail = document.getElementById("rail");
     if (isMobile()) {
       const sheet = panelOpen || d.open;
-      const bar = 76;
-      return { x0: 0, y0: top, x1: cam.w, y1: sheet ? cam.h * 0.38 : cam.h - bar - score - 12 };
+      const sheetTop = panelOpen ? panelEl.offsetTop : cam.h - rail.offsetHeight - Math.min(cam.h * 0.58, 520);
+      return { x0: 0, y0: top, x1: cam.w, y1: sheet ? sheetTop - 8 : cam.h - rail.offsetHeight - score - 8 };
     }
-    const rail = cssPx("--rail-w", 248);
-    const dl = Math.max(d.l, rail);
+    const dl = Math.max(d.l, rail.offsetWidth);
     const dr = d.r;
     const x1 = cam.w - dr - (panelOpen && cam.w > 900 ? 420 : 0);
     return { x0: Math.min(dl, Math.max(0, x1 - 160)), y0: top, x1, y1: cam.h - score - 20 };
@@ -754,7 +752,6 @@ async function main() {
   setBtn("btn-pedia", `${icon("pedia", "\u{1f4d6}", { size: 16 })}<span class="lbl">${t("Almanac")}</span>`);
   const searchIc = document.querySelector(".search-ic");
   if (searchIc) searchIc.innerHTML = icon("search", "\u{1f50d}", { size: 14 });
-  document.querySelector(".search-kbd")?.setAttribute("title", t("Press / or Ctrl K to search"));
 
   const search = initSearch({
     cities,
@@ -1355,7 +1352,6 @@ async function main() {
   renderTopbar(nation);
   resize();
   setLens(null);
-  dock.render(null, null);
   url.applyCurrent(true); // after the home fit, so "at" zoom is relative to it
   document.getElementById("loading").remove();
   // Small optional map-layer files load once the first frame is on screen (extensions can await app.loadData).
@@ -1365,7 +1361,9 @@ async function main() {
   requestAnimationFrame(() => setTimeout(kickEager, 0));
   setTimeout(kickEager, 400);
   // Extensions load after the first frame is on its way; a missing extension folder is fine.
-  installExtensions(app);
+  await installExtensions(app);
+  // Enable snapping once the extensions have finished inserting toolbar buttons.
+  document.getElementById("rail").dataset.ready = "";
 }
 
 main().catch((err) => {

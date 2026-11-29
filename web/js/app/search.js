@@ -14,14 +14,17 @@ export function initSearch(opts) {
   const input = document.getElementById("search-input");
   const box = document.getElementById("search-results");
   if (!input || !box) return { focus() {}, close() {}, get isOpen() { return false; } };
-  // The full placeholder only fits the wide search box; narrower ones say just "Search", and on a phone the
-  // magnifier alone marks the box.
-  const narrow = matchMedia("(max-width: 1280px)");
-  const phone = matchMedia("(max-width: 700px)");
-  const setPlaceholder = () => (input.placeholder = phone.matches ? "" : narrow.matches ? t("Search") : t("Search towns and provinces"));
-  setPlaceholder();
-  narrow.addEventListener?.("change", setPlaceholder);
-  phone.addEventListener?.("change", setPlaceholder);
+  const field = input.closest(".search");
+  const rail = document.getElementById("rail");
+  const lang = document.getElementById("lang-switch");
+  const bottomRail = matchMedia("(max-width: 768px)");
+  const placeField = () => {
+    if (bottomRail.matches) lang.before(field);
+    else rail.prepend(field);
+    input.placeholder = t("Search");
+    if (!box.hidden) position();
+  };
+  bottomRail.addEventListener("change", placeField);
 
   const entries = [];
   for (const c of opts.cities || []) {
@@ -105,6 +108,8 @@ export function initSearch(opts) {
     input.setAttribute("aria-expanded", "false");
     input.removeAttribute("aria-activedescendant");
   }
+
+  placeField();
 
   input.addEventListener("input", () => {
     results = query(input.value);

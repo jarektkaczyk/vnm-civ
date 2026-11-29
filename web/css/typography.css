@@ -1,0 +1,39 @@
+@font-face {
+  font-family: "SVN-Product Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/svn-product-sans-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "SVN-Product Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/svn-product-sans-bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "SVN-Product Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/svn-product-sans-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "SVN-Product Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/svn-product-sans-bold-italic.woff2") format("woff2");
+}
+
+:root {
+  --sans: "SVN-Product Sans", sans-serif;
+  --serif: var(--sans);
+  --fs-1: 12px;
+  --fs-2: 14px;
+  --fs-3: 16px;
+  --fs-4: 22px;
+  --fs-5: 32px;
+  --lh: 1.45;
+}

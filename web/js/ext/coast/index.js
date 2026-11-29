@@ -1,3 +1,4 @@
+import { UI_FONT } from "../../typography.js";
 // The coast as it is today, at close zoom: OpenStreetMap land (coast.json) filled over the sea hexes, so reclaimed
 // land, port terminals and small islands keep their real shape, and the coastline stroked over everything. Airports
 // and seaports as areas (hubs.json): the aerodrome outline with its runways, and the port areas.
@@ -43,7 +44,7 @@ const seen = (it, vp) => !(it.box[2] < vp.x0 || it.box[0] > vp.x1 || it.box[3] <
 // edge of the screen slides inside it, and one that cannot fit is not drawn.
 function archipelagoLabels(app) {
   const list = app.w.raw.archipelagos || [];
-  const font = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
+  const font = UI_FONT;
   return {
     id: "archipelago-labels", z: 95, space: "screen",
     draw(ctx, cam) {

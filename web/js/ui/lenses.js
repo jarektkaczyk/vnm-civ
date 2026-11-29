@@ -122,7 +122,16 @@ export function initLensDock(opts) {
 
   function renderQuick() {
     const row = [TERRAIN, ...recent.map((id) => byId.get(id)).filter(Boolean)];
-    quick.innerHTML = row.map(quickBtn).join("");
+    const buttons = [...quick.children];
+    if (buttons.length !== row.length || row.some((l, i) => buttons[i].dataset.id !== (l.id ?? ""))) {
+      quick.innerHTML = row.map(quickBtn).join("");
+    } else {
+      row.forEach((lens, i) => {
+        const selected = isActive(lens);
+        buttons[i].classList.toggle("active", selected);
+        buttons[i].setAttribute("aria-pressed", String(selected));
+      });
+    }
     const inRow = !active || recent.includes(active.id);
     moreBtn.classList.toggle("active", !inRow);
     moreBtn.innerHTML = `${icon("layers", "\u25a4", { size: 15 })}<span>${esc(inRow ? t("Lenses") : dockName(active))}</span><span class="caret" aria-hidden="true">\u25be</span>`;
