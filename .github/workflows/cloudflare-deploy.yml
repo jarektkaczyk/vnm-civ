@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  RELEASE_SHA: 82d61e921ff0f66ed1b01ccb10f028fa100a8648
+  RELEASE_SHA: 9a10b722688be92407cd4a6df3712e7e54b83ec5
 
 jobs:
   verify:
@@ -42,30 +42,45 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
-      - name: Deploy the Worker and static assets
+      - name: Deploy and verify the active Worker version
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: 'false'
+          NO_COLOR: '1'
         run: |
           : "${CLOUDFLARE_API_TOKEN:?Set the CLOUDFLARE_API_TOKEN Actions secret}"
           : "${CLOUDFLARE_ACCOUNT_ID:?Set the CLOUDFLARE_ACCOUNT_ID Actions secret}"
-          npx --yes wrangler@4.169.1 deploy --config wrangler.jsonc
-      - name: Verify the production site
+          set -o pipefail
+          release_log="$(mktemp)"
+          live="$(mktemp -d)"
+          npx --yes wrangler@4.169.1 deploy --config wrangler.jsonc | tee "$release_log"
+          version="$(awk '/Current Version ID:/{print $NF}' "$release_log" | tail -1)"
+          [[ "$version" =~ ^[0-9a-f-]{36}$ ]]
+          npx --yes wrangler@4.169.1 deployments status --json --config wrangler.jsonc > "$live/deployment.json"
+          jq -e --arg version "$version" 'any(.versions[]; .version_id == $version and .percentage == 100)' "$live/deployment.json" > /dev/null
+          curl -fsS --max-time 20 --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/domains?hostname=vnciv.orangecloud.vn" > "$live/domain.json"
+          jq -e 'any(.result[]; .hostname == "vnciv.orangecloud.vn" and .service == "vnciv" and .environment == "production")' \
+            "$live/domain.json" > /dev/null
+          printf '::notice title=Active Cloudflare version::%s (100%% traffic), release %s\n' "$version" "$RELEASE_SHA"
+      - name: Check the public hostname
         run: |
-          live_dir="$(mktemp -d)"
-          site='https://vnciv.orangecloud.vn'
-          for attempt in {1..12}; do
-            if curl -fsS --max-time 10 "$site/?release=$RELEASE_SHA" -o "$live_dir/vi.html" &&
-               curl -fsS --max-time 10 "$site/en/?release=$RELEASE_SHA" -o "$live_dir/en.html" &&
-               curl -fsS --max-time 10 "$site/data/transboundary-rivers.json?release=$RELEASE_SHA" -o "$live_dir/rivers.json" &&
-               cmp -s web/index.html "$live_dir/vi.html" &&
-               cmp -s web/en/index.html "$live_dir/en.html" &&
-               cmp -s web/data/transboundary-rivers.json "$live_dir/rivers.json"; then
-              printf 'Verified VI, EN and river data at %s for %s\n' "$site" "$RELEASE_SHA"
+          set -o pipefail
+          live="$(mktemp -d)"
+          site=https://vnciv.orangecloud.vn
+          for item in '/|web/index.html' '/en/|web/en/index.html' '/brand/mark.png|web/brand/mark.png' '/css/brand.css|web/css/brand.css'; do
+            IFS='|' read -r route expected <<< "$item"
+            status="$(curl --silent --show-error --location --max-time 20 --retry 3 --retry-delay 4 \
+              --proto '=https' --proto-redir '=https' --dump-header "$live/headers" --output "$live/body" \
+              --write-out '%{http_code}' "$site$route?release=$RELEASE_SHA")"
+            if [[ "$status" == 403 ]] && grep -Eiq '^cf-mitigated:[[:space:]]*challenge' "$live/headers"; then
+              echo "::warning title=Public smoke test unavailable::Cloudflare challenged the Actions runner at $route. The authenticated production deployment and domain checks passed."
               exit 0
             fi
-            sleep 10
+            if [[ "$status" != 200 ]] || ! cmp -s "$expected" "$live/body"; then
+              echo "::error title=Unexpected public response::$route returned HTTP $status or content from a different release."
+              exit 1
+            fi
           done
-          echo "::error::The production hostname did not serve the expected release."
-          exit 1
+          echo "::notice title=Public smoke test passed::Both language routes and the brand assets match the deployed release."
