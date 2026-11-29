@@ -18,17 +18,19 @@ import { t } from "../../i18n.js";
 // field that comes from a province lens.
 import { fmtValue, signedPct, count3, pct, money } from "./core/fmt.js";
 const rank = (spec) => () => import("./views/ranking.js").then((m) => m.makeRanking(spec));
+const low = { asc: true, topLabel: t("Lowest"), bottomLabel: t("Highest") };
 const SPECS = {
   economy: {
     tiles: [
       { label: t("GRDP"), value: (n) => money(n.gdp), sub: t("2025 estimate") },
-      { label: t("GRDP per person"), value: (n) => money(n.gdp_per_capita), sub: t("2025 estimate") },
-      { label: t("GRDP growth"), value: (n) => signedPct(n.grdp_growth), sub: "2025" },
+      { label: t("GRDP per capita"), value: (n) => money(n.gdp_per_capita), sub: t("VND, 2025 estimate") },
+      { label: t("Residents"), value: (n) => count3(n.population), sub: t("average of 2025") },
     ],
     measures: [
-      { key: "gdp_pc", lens: "grdp_pc" }, { key: "lens_grdp_growth", lens: "grdp_growth" },
-      { key: "lens_income", lens: "income" }, { key: "lens_poverty", lens: "poverty", asc: true, topLabel: t("Lowest"), bottomLabel: t("Highest") },
-      { key: "lens_productivity", lens: "productivity" }, { key: "gdp" },
+      { key: "lens_grdp_pc", lens: "grdp_pc" }, { key: "lens_income_pc", lens: "income_pc" },
+      { key: "lens_labour_productivity", lens: "labour_productivity" },
+      { key: "lens_fdi_capital", lens: "fdi_capital" },
+      { key: "lens_poverty", lens: "poverty", ...low },
     ],
   },
   people: {
@@ -38,55 +40,73 @@ const SPECS = {
       { label: t("Urban"), value: (n) => pct(n.urban, 0), sub: t("of residents") },
     ],
     measures: [
-      { key: "growth", lens: "pop_growth", diverging: true }, { key: "density" }, { key: "lens_urban", lens: "urban" },
-      { key: "lens_migration", lens: "migration", diverging: true }, { key: "lens_fertility", lens: "fertility" },
-      { key: "lens_life", lens: "life" },
+      { key: "lens_pop_density", lens: "pop_density" }, { key: "lens_urban_share", lens: "urban_share" },
+      { key: "lens_pop_growth", lens: "pop_growth" }, { key: "lens_net_migration", lens: "net_migration", diverging: true },
+      { key: "lens_tfr", lens: "tfr" }, { key: "lens_life_exp", lens: "life_exp" },
     ],
   },
-  enterprise: {
+  trade: {
     measures: [
-      { key: "lens_fdi", lens: "fdi" }, { key: "lens_firms", lens: "firms" }, { key: "lens_industry", lens: "industry" },
-      { key: "lens_retail", lens: "retail" }, { key: "lens_travel", lens: "travel" },
+      { key: "lens_fdi_capital", lens: "fdi_capital" }, { key: "lens_firms_per_1000", lens: "firms_per_1000" },
+      { key: "lens_tour_revenue", lens: "tour_revenue" },
     ],
   },
-  governance: {
+  business: {
     measures: [
-      { key: "lens_pci_proactive", lens: "pci_proactive" }, { key: "lens_pci_transparency", lens: "pci_transparency" },
-      { key: "lens_pci_informal", lens: "pci_informal" }, { key: "lens_pci_support", lens: "pci_support" },
-      { key: "lens_pci_bpi", lens: "pci_bpi" },
+      { key: "lens_pci_entry", lens: "pci_entry" }, { key: "lens_pci_land", lens: "pci_land" },
+      { key: "lens_pci_transparency", lens: "pci_transparency" }, { key: "lens_pci_compliance", lens: "pci_compliance" },
+      { key: "lens_pci_informal", lens: "pci_informal" }, { key: "lens_pci_competition", lens: "pci_competition" },
+      { key: "lens_pci_support", lens: "pci_support" }, { key: "lens_pci_legal", lens: "pci_legal" },
+      { key: "lens_pci_proactive", lens: "pci_proactive" },
     ],
   },
-  farm: {
+  education: {
     measures: [
-      { key: "rice" }, { key: "lens_rice", lens: "rice" }, { key: "lens_aquaculture", lens: "aquaculture" },
-      { key: "lens_fishery", lens: "fishery" }, { key: "lens_forest_official", lens: "forest_official" },
+      { key: "lens_pupils_per_teacher", lens: "pupils_per_teacher", ...low },
+      { key: "lens_trained_labour", lens: "trained_labour" },
     ],
   },
-  life: {
+  health: {
     measures: [
-      { key: "lens_hdi", lens: "hdi" }, { key: "lens_doctors", lens: "doctors" }, { key: "lens_water", lens: "water" },
-      { key: "lens_internet", lens: "internet" }, { key: "lens_trained", lens: "trained" },
-      { key: "unemployment", lens: "unemployment", asc: true, topLabel: t("Lowest"), bottomLabel: t("Highest") },
+      { key: "lens_doctors_per_10k", lens: "doctors_per_10k" }, { key: "lens_health_insurance", lens: "health_insurance" },
+      { key: "lens_clean_water", lens: "clean_water" },
+    ],
+  },
+  culture: {
+    measures: [
+      { key: "lens_heritage", lens: "heritage" }, { key: "lens_tour_revenue", lens: "tour_revenue" },
+    ],
+  },
+  environment: {
+    measures: [
+      { key: "lens_forest_cover", lens: "forest_cover" }, { key: "lens_rice", lens: "rice" },
+      { key: "lens_fishery", lens: "fishery" },
     ],
   },
 };
+const brief = (id) => () => import("./views/brief.js").then((m) => m.makeBrief(id));
 export const ADVISORS = [
-  { id: "economy", name: "Th\u01b0\u1ee3ng th\u01b0 B\u1ed9 H\u1ed9", role: t("Economy"), color: "#c9a43a", dark: "#3a2c08", blurb: t("What each province produces, earns and spends, and who is left behind."), load: rank(SPECS.economy) },
-  { id: "people", name: "Quan H\u1ed9 t\u1ecbch", role: t("Population"), color: "#c46a4f", dark: "#3a140c", blurb: t("Where people live, where they move and how long they live."), load: rank(SPECS.people) },
-  { id: "enterprise", glyph: "commerce", name: "Th\u01b0\u01a1ng nh\u00e2n H\u1ed9i An", role: t("Enterprise"), color: "#2fa4b8", dark: "#062630", blurb: t("Foreign investment, firms, factories, shops and travel."), load: rank(SPECS.enterprise) },
-  { id: "governance", glyph: "knowledge", name: "Quan Ng\u1ef1 s\u1eed", role: t("Governance"), color: "#4a86d6", dark: "#0a1c3a", blurb: t("How firms rate their provincial government (PCI 2025)."), load: rank(SPECS.governance) },
-  { id: "farm", glyph: "prosperity", name: "Quan Khuy\u1ebfn n\u00f4ng", role: t("Farm and sea"), color: "#7fae3a", dark: "#1c2a08", blurb: t("Rice, fish and shrimp, and the forests."), load: rank(SPECS.farm) },
-  { id: "life", glyph: "culture", name: "Th\u00e1i y", role: t("Daily life"), color: "#c25b9a", dark: "#2e0c22", blurb: t("Health, schooling, clean water and the internet."), load: rank(SPECS.life) },
-  { id: "land", name: "Quan \u0110\u1ecba b\u1ea1", role: t("Land"), color: "#6e9a3c", dark: "#18280a", blurb: t("Forest, farmland, wetland and towns: what covers the country."), load: () => import("./views/land.js") },
-  { id: "explorer", name: "Ng\u01b0\u1eddi v\u1ebd b\u1ea3n \u0111\u1ed3", role: t("Data explorer"), color: "#9a7bc9", dark: "#1e1236", blurb: t("Slice and dice every number: any level, any columns, any chart."), load: () => import("./views/explorer.js") },
+  { id: "economy", name: t("Economy & Investment"), role: t("Economy"), color: "#3dd6c6", dark: "#06332e", blurb: t("What each province produces and earns, and where poverty is highest."), load: rank(SPECS.economy) },
+  { id: "people", name: t("Population & Labour"), role: t("Population"), color: "#7eb6ff", dark: "#10243f", blurb: t("Where people live, where they move and how long they live."), load: rank(SPECS.people) },
+  { id: "energy", name: t("Energy & Resources"), role: t("Energy"), color: "#f0c14a", dark: "#3a2c08", blurb: t("Power plants on the map. Provincial energy totals are not in this edition."), load: brief("energy") },
+  { id: "infrastructure", name: t("Infrastructure & Transport"), role: t("Infrastructure"), color: "#8fd0ff", dark: "#0c2a3d", blurb: t("Roads, railways, ports and airports drawn on the map."), load: brief("infrastructure") },
+  { id: "education", name: t("Education & Science"), role: t("Education"), color: "#b9a0ff", dark: "#241848", blurb: t("Pupils per teacher, and workers who hold a certificate."), load: rank(SPECS.education) },
+  { id: "health", name: t("Health"), role: t("Health"), color: "#ff8fbf", dark: "#3a1028", blurb: t("Doctors, health insurance and hygienic water."), load: rank(SPECS.health) },
+  { id: "culture", name: t("Culture & Tourism"), role: t("Culture"), color: "#ffb086", dark: "#3a2010", blurb: t("National heritages and travel-agency revenue."), load: rank(SPECS.culture) },
+  { id: "environment", name: t("Environment & Climate"), role: t("Environment"), color: "#8dce6a", dark: "#16300c", blurb: t("Forest, rice, fishery and the typhoons that have crossed the map."), load: rank(SPECS.environment) },
+  { id: "trade", name: t("Trade & Exports"), role: t("Trade"), color: "#5fd0c8", dark: "#08302e", blurb: t("Foreign investment in effect, active firms and travel-agency revenue."), load: rank(SPECS.trade) },
+  { id: "business", name: t("Business climate (PCI)"), role: t("Business climate"), color: "#6aa7ff", dark: "#102848", blurb: t("Nine PCI 2025 sub-indices and the published ranking group. There is no overall score."), load: rank(SPECS.business) },
+  { id: "defense", name: t("Defence & Maritime Security"), role: t("Defence"), color: "#9bb0c9", dark: "#1a2433", blurb: t("National defence spending, personnel and the 2019 defence white paper. Not a province layer."), load: () => import("./views/defense.js") },
+  { id: "explorer", name: t("Data Analyst"), role: t("Data analyst"), color: "#c4b5fd", dark: "#241848", blurb: t("Slice and dice every published number: any column, any chart."), load: () => import("./views/explorer.js") },
 ];
 const byId = new Map(ADVISORS.map((a) => [a.id, a]));
 // The council picker groups its advisors (any advisor not listed here is added to the last group).
 const COUNCIL = (() => {
   const g = [
-    { label: t("Wealth and work"), ids: ["economy", "enterprise", "governance"] },
-    { label: t("People and land"), ids: ["people", "life", "farm", "land"] },
-    { label: t("Your own questions"), ids: ["explorer"] },
+    { label: t("Economy"), ids: ["economy", "trade", "business"] },
+    { label: t("People"), ids: ["people", "education", "health", "culture"] },
+    { label: t("Land and links"), ids: ["environment", "energy", "infrastructure"] },
+    { label: t("Country and data"), ids: ["defense", "explorer"] },
   ];
   const listed = new Set(g.flatMap((x) => x.ids));
   g[g.length - 1].ids.push(...ADVISORS.filter((a) => !listed.has(a.id)).map((a) => a.id));

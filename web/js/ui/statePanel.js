@@ -1,7 +1,7 @@
 import { css } from "../color.js";
 import { esc, popShort } from "../format.js";
 import { isCapital } from "../world.js";
-import { t } from "../i18n.js";
+import { t, LANG, placeName } from "../i18n.js";
 import { yieldGrid, amenities, industries, gdpRow, popLine, growthSpan, showPanel } from "./infoPanel.js";
 
 // The administrative centre of a province.
@@ -9,13 +9,6 @@ function capitalsText(capitals) {
   const names = (capitals || []).map((c) => c.name).filter(Boolean);
   if (names.length === 2) return t("{a} and {b}", { a: names[0], b: names[1] });
   return names.join(", ");
-}
-
-// "Ben Tre, Tra Vinh and Vinh Long": the former provinces of a merged province (world.json counties).
-function formerNames(st, w) {
-  const names = (st.former || []).map((code) => (w.raw.counties || []).find((c) => c.geoid === code)?.name).filter(Boolean);
-  if (names.length < 2) return names.join("");
-  return t("{a} and {b}", { a: names.slice(0, -1).join(", "), b: names[names.length - 1] });
 }
 
 /**
@@ -30,7 +23,8 @@ export function openStatePanel(idx, ctx) {
   let st = ctx.states?.[idx];
   if (st && geo.fips && st.fips && st.fips !== geo.fips) st = ctx.states.find((s) => s.fips === geo.fips);
   st = st || { ...geo };
-  const name = st.name || geo.name || t("Province");
+  const name = placeName(st.name ? st : geo) || t("Province");
+  const basis = LANG === "vi" ? st.legal_basis_vi : st.legal_basis_en;
   const abbr = st.abbr || geo.abbr || "";
   const count = ctx.states?.length || w.raw.states.length;
 
@@ -52,7 +46,7 @@ export function openStatePanel(idx, ctx) {
     stripe: css(w.stateColor[idx] || [190, 190, 190]),
     title: name,
     kindLabel: st.type === "city" ? t("Centrally run city") : t("Province"),
-    sub: `${esc(st.type === "city" ? "" : t("Centre: {name}", { name: capitalsText(st.capitals) || abbr }))}${(st.former || []).length > 1 ? `<div class="muted">${esc(t("Joined on 1 July 2025 from {list}", { list: formerNames(st, w) }))}</div>` : ""}`,
+    sub: `${esc(st.type === "city" ? "" : t("Centre: {name}", { name: capitalsText(st.capitals) || abbr }))}${basis ? `<div class="muted">${esc(basis)}</div>` : ""}`,
     headExtra: hasEcon ? popLine(st, growthSpan(st, n)) : "",
     sections: [
       st.yields && { title: t("Output \u00b7 rank among provinces"), html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },

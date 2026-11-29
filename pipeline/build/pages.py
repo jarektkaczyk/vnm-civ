@@ -18,7 +18,7 @@ REQUIRES: list[str] = []
 PRODUCES = ["_pages"]
 RUN_LAST = True
 
-SITE_URL = "https://softonsofa.com/vnm-civ/"  # repeats web/js/app/share.js
+SITE_URL = "https://vnciv.orangecloud.vn/"  # repeats web/js/app/share.js
 
 _SKIP = re.compile(r"<(script|style)\b.*?</\1>", re.S | re.I)
 _TAG = re.compile(r"<[^>]+>")
@@ -99,7 +99,13 @@ def _markup(part: str, cat: dict) -> str:
 
 
 def build() -> None:
-    cat = i18n.load_catalogue()
-    en = (WEB / "index.html").read_text(encoding="utf-8")
-    atomic_write_text(WEB / "vi" / "index.html", vietnamese_index(en, cat))
-    print("    \u2192 web/vi/index.html")
+    # / is Vietnamese. /vi/ only redirects, so an old link still opens the map.
+    redirect = """<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<link rel="canonical" href="https://vnciv.orangecloud.vn/">
+<meta http-equiv="refresh" content="0; url=../">
+<script>location.replace(".." + location.hash)</script>
+<title>VNciv</title></head><body></body></html>
+"""
+    atomic_write_text(WEB / "vi" / "index.html", redirect)
+    print("    → web/vi/index.html (redirect)")

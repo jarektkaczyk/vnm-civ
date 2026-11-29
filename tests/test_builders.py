@@ -26,6 +26,7 @@ def fake(name, requires, produces, run_last=False, file=None, log=None):
             p = cli.output_path(out)
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text("{}")
+            time.sleep(0.02)  # this filesystem can stamp a burst of writes with one time
 
     m.build = build
     return m

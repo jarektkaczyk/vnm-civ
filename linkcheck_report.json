@@ -1,0 +1,625 @@
+[
+ {
+  "url": "https://api.worldbank.org/v2/country/VNM/indicator/MS.MIL.TOTL.P1?format=json",
+  "A_plain": "200 application/json",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://api.worldbank.org/v2/country/VNM/indicator/MS.MIL.TOTL.P1?format=json&per_page=100",
+  "A_plain": "200 application/json",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://api.worldbank.org/v2/country/VNM/indicator/MS.MIL.XPND.CD?format=json&per_page=100",
+  "A_plain": "200 application/json",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://api.worldbank.org/v2/country/VNM/indicator/MS.MIL.XPND.GD.ZS?format=json",
+  "A_plain": "200 application/json",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://api.worldbank.org/v2/country/VNM/indicator/MS.MIL.XPND.GD.ZS?format=json&per_page=100",
+  "A_plain": "200 application/json",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2025.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/VNM/v1/1km_ua/constrained/vnm_pop_2025_CN_1km_R2025A_UA_v1.tif",
+  "A_plain": "200 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+  "A_plain": "206 text/csv",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://ember-energy.org/data/monthly-electricity-data/",
+  "A_plain": "403",
+  "B_ua": "200 text/html",
+  "ok": true,
+  "method": "B_ua"
+ },
+ {
+  "url": "https://esa-worldcover.org/",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E099_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E102_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E105_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E111_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E114_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E099_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E102_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E105_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E108_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E111_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E114_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E099_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E102_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E105_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E108_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E099_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E102_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E105_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E108_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E111_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E099_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E102_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E105_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E108_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E111_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E114_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E099_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E102_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E105_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E108_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E111_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E114_Map.tif",
+  "A_plain": "206 binary/octet-stream",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_monthly_global.csv",
+  "A_plain": "200 text/csv",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+  "A_plain": "200 text/csv",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://gfw2-data.s3.amazonaws.com/country-pages/country_stats/download/2025/VNM.xlsx",
+  "A_plain": "206 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://github.com/davidmegginson/ourairports-data",
+  "A_plain": "206 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://github.com/jarektkaczyk/vnm-civ",
+  "A_plain": "206 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://globalenergymonitor.org/",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://globalenergymonitor.org/projects/global-integrated-power-tracker/",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://globalenergymonitor.org/projects/global-integrated-power-tracker/download-data/",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://human-settlement.emergency.copernicus.eu/ghs_ucdb_2024.php",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_UCDB_GLOBE_R2024A/GHS_UCDB_REGION_R2024A/GHS_UCDB_REGION_EASTERN_AND_SOUTH_EASTERN_ASIA_R2024A/V1-2/GHS_UCDB_REGION_EASTERN_AND_SOUTH_EASTERN_ASIA_R2024A_V1_2.zip",
+  "A_plain": "206 application/zip",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://karpathy.ai/usaciv/",
+  "A_plain": "206 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://mod.gov.vn/en/intro/vnd/sa-en-dod-dp/sa-en-dv-mf-stqp/17493317-e8da-4830-ba9d-75d7b39df332",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://oceanwatch.pifsc.noaa.gov/erddap/info/ETOPO_2022_v1_15s/index.html",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://osmdata.openstreetmap.de/data/land-polygons.html",
+  "A_plain": "206 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://osmdata.openstreetmap.de/download/land-polygons-split-4326.zip",
+  "A_plain": "206 application/zip",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://pcivietnam.vn/",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://pcivietnam.vn/data_pci_file/general_file/1778745497-06.%20Du%20lieu%20PCI%202025.xlsx",
+  "A_plain": "206 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://peacekeeping.un.org/en/troop-and-police-contributors",
+  "A_plain": "206 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://psdata.un.org/dataset/DPO-UCHISTORICAL",
+  "A_plain": "206 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries_vnm.geojson",
+  "A_plain": "206 text/plain",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson",
+  "A_plain": "206 text/plain",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_minor_islands.geojson",
+  "A_plain": "206 text/plain",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_reefs.geojson",
+  "A_plain": "206 text/plain",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson",
+  "A_plain": "206 text/plain",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://wri-dataportal-prod.s3.amazonaws.com/manual/global_power_plant_database_v_1_3.zip",
+  "A_plain": "206 application/zip",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.chc.ucsb.edu/data/chirps3",
+  "A_plain": "206 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.geoboundaries.org/",
+  "A_plain": "403",
+  "B_ua": "200 text/html",
+  "ok": true,
+  "method": "B_ua"
+ },
+ {
+  "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/VNM/ADM1/geoBoundaries-VNM-ADM1.geojson",
+  "A_plain": "403",
+  "B_ua": "206 application/octet-stream",
+  "ok": true,
+  "method": "B_ua"
+ },
+ {
+  "url": "https://www.globalforestwatch.org/dashboards/country/VNM/",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.hydrosheds.org",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.hydrosheds.org/products/hydrorivers",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.naturalearthdata.com/",
+  "A_plain": "406",
+  "B_ua": "200 text/html",
+  "ok": true,
+  "method": "B_ua"
+ },
+ {
+  "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.WP.list.v04r01.csv",
+  "A_plain": "206 text/csv",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.nso.gov.vn/",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.nso.gov.vn/default/2026/07/nien-giam-thong-ke-2025/",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.nso.gov.vn/wp-content/uploads/2019/12/Ket-qua-toan-bo-Tong-dieu-tra-dan-so-va-nha-o-2019.pdf",
+  "A_plain": "206 application/pdf",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.nso.gov.vn/wp-content/uploads/2026/07/NG-TOAN-QUOC-2025-1.pdf",
+  "A_plain": "206 application/pdf",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.openstreetmap.org/",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.openstreetmap.org/copyright",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.sggp.org.vn/danh-sach-du-kien-ten-goi-cac-tinh-thanh-pho-va-trung-tam-chinh-tri-hanh-chinh-tinh-ly-cua-34-don-vi-hanh-chinh-cap-tinh-post790508.html",
+  "A_plain": "206 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.sipri.org/databases/milex",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
+  "A_plain": "206 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://www.worldpop.org/",
+  "A_plain": "403",
+  "B_ua": "200 text/html",
+  "ok": true,
+  "method": "B_ua"
+ },
+ {
+  "url": "https://zenodo.org/api/records/3939050/files/PROBAV_LC100_global_v3.0.1_2019-nrt_Forest-Type-layer_EPSG-4326.tif/content",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20140101_20141231_go_epsg4326_v20250904.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20150101_20151231_go_epsg4326_v20250904.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20160101_20161231_go_epsg4326_v20250904.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20170101_20171231_go_epsg4326_v20250904.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20180101_20181231_go_epsg4326_v20250904.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20190101_20191231_go_epsg4326_v20250904.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20200101_20201231_go_epsg4326_v20250904.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20210101_20211231_go_epsg4326_v20250904.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20220101_20221231_go_epsg4326_v20250904.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20230101_20231231_go_epsg4326_v20250904.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20240101_20241231_go_epsg4326_v20250904.tif",
+  "A_plain": "206 image/tiff",
+  "ok": true,
+  "method": "A_plain"
+ },
+ {
+  "url": "https://zenodo.org/records/3939050",
+  "A_plain": "200 text/html",
+  "ok": true,
+  "method": "A_plain"
+ }
+]

@@ -21,8 +21,10 @@ export const LAND_COLOR = {
 export { LAND_KEYS };
 
 export const GROUP_NAME = {
-  people: t("People"), prosperity: t("Prosperity"), enterprise: t("Enterprise"), governance: t("Governance"),
-  farm: t("Farm and sea"), life: t("Daily life"), climate: t("Climate and hazards"), land: t("Land"),
+  people: t("People"), prosperity: t("Prosperity"), enterprise: t("Enterprise"), governance: t("Business climate"),
+  business: t("Business climate"), farm: t("Land"), life: t("Daily life"), living: t("Daily life"),
+  climate: t("Environment"), environment: t("Environment"), land: t("Place"), place: t("Place"),
+  culture: t("Culture & Tourism"),
 };
 
 const F = (key, label, format, o = {}) => ({ key, label, format, unit: o.unit || null, higher_is: o.higher_is || "neutral", source: o.source || "", description: o.description || "", lens: o.lens || null, group: o.group || t("Economy"), derived: !!o.derived });
@@ -36,7 +38,7 @@ function columnRows(file) {
 
 const LENS_FORMAT = { vnd: "vnd", usd: "usd", pct: "pct", float: "float", years: "years", int: "int" };
 // Lenses that repeat a states.json field are not added twice.
-const DUP = new Set(["grdp_pc", "unemployment", "pop_growth"]);
+const DUP = new Set();
 
 export function buildData(app) {
   const { cities = [], states = [], nation = {}, counties, resources, sources = [], lenses } = app.data;
@@ -120,7 +122,9 @@ export function buildData(app) {
   // --- former provinces (before 1 July 2025) ----------------------------------------------------------------------
   let counties_ = null;
   const cRows = columnRows(counties);
-  if (cRows.length) {
+  // The 63 former provinces are not a view in this edition. The outlines stay in the data only so the
+  // 34-province dissolve can be checked; no table, tooltip or lens lists them.
+  if (false && cRows.length) {
     const idxOf = new Map(worldCounties.map((c, k) => [c.geoid, k]));
     const stateByCode = new Map(stList.map((s, i) => [s.fips, i]));
     const rows = cRows.map((g) => {

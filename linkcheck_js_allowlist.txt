@@ -1,0 +1,5 @@
+# Hosts whose pages may sit behind a JavaScript check. Method D runs only for these,
+# and only after the plain, browser and cookie requests have all failed.
+mod.gov.vn
+peacekeeping.un.org
+psdata.un.org

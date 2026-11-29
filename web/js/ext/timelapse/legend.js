@@ -1,6 +1,7 @@
 // Shared by the time-lapse lenses (ext/timelapse): when a lens's values are
 // swapped for another moment, recolour the map and redraw the legend histogram (ui/lenses.js caches one per lens).
 import { lensScale } from "../../world.js";
+import { placeName } from "../../i18n.js";
 import { rampColor, parseHex } from "../../color.js";
 
 const BINS = 40; // as the legend histogram in ui/lenses.js
@@ -50,13 +51,10 @@ export function recolour(app, lens, description) {
   drawLegendHist(app, lens);
 }
 
-/** "Ben Tre (former), Vinh Long" for a land cell (as the map's own hex card). */
-export function placeOf(app, cell, t) {
+/** The current province or city of a land cell. */
+export function placeOf(app, cell) {
   const raw = app.w.raw;
   const o = raw.owner[cell];
   if (o < 0) return "";
-  const g = raw.county[cell] >= 0 ? raw.counties[raw.county[cell]] : null;
-  const st = raw.states[o];
-  const county = g && st && g.name !== st.name ? t("former {name}", { name: g.name }) + ", " : "";
-  return `${county}${raw.states[o].name}`;
+  return placeName(raw.states[o]);
 }

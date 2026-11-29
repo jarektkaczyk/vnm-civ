@@ -360,9 +360,9 @@ function drawBorders(ctx, w, s, Rpx, lens) {
   }
   // The smoothed shore (render/art/water.js drawShore) draws the waterline; a stroke along the hex edges here would
   // bring the hex staircase back, so it is only drawn when hexes are too small for the shore pass's lobes.
-  if (Rpx < 4) strokeSegs(ctx, w.coastLines, "rgba(240,226,180,.5)", 1.1 / s);
-  strokeSegs(ctx, w.stateLines, "rgba(15,10,5,.55)", Math.max(0.8, Math.min(2, Rpx * 0.08)) / s);
-  strokeSegs(ctx, w.nationLines, "rgba(255,232,160,.85)", Math.max(1.2, Math.min(3, Rpx * 0.12)) / s);
+  if (Rpx < 4) strokeSegs(ctx, w.coastLines, "rgba(186,230,253,.55)", 1.3 / s);
+  strokeSegs(ctx, w.stateLines, "rgba(226,242,255,.82)", Math.max(1.15, Math.min(2.4, Rpx * 0.11)) / s);
+  strokeSegs(ctx, w.nationLines, "rgba(61,214,198,.95)", Math.max(1.6, Math.min(3.4, Rpx * 0.14)) / s);
 }
 
 
@@ -611,7 +611,7 @@ export function drawStateLabels(ctx, vp, w, Rpx, fit = null) {
   for (const lbl of order) {
     let a = stateLabelAlpha(lbl, Rpx, s);
     if (a < 0.02) continue;
-    let px = Math.min(lbl.size * s, 110);
+    let px = Math.min(lbl.size * s * 1.18, 128);
     const abbr = lbl.text.length <= 3;
     if (abbr) {
       // Small states (DE, RI, CT, NJ, MD, DC...): a modest postal code that must fit the state on screen.
@@ -634,9 +634,9 @@ export function drawStateLabels(ctx, vp, w, Rpx, fit = null) {
     ctx.translate(sx, sy);
     ctx.rotate(lbl.angle);
     ctx.font = `${abbr ? "bold " : ""}${px.toFixed(1)}px ${LABEL_FONT}`;
-    ctx.lineWidth = Math.max(abbr ? 2.5 : 1.5, px * 0.07);
-    ctx.strokeStyle = `rgba(25,18,10,${(abbr ? 0.6 : 0.45) * a})`;
-    ctx.fillStyle = `rgba(255,246,222,${(abbr ? 0.8 : 0.72) * a})`;
+    ctx.lineWidth = Math.max(abbr ? 3 : 2.4, px * 0.11);
+    ctx.strokeStyle = `rgba(4,12,22,${(abbr ? 0.85 : 0.78) * a})`;
+    ctx.fillStyle = `rgba(236,248,255,${(abbr ? 0.96 : 0.92) * a})`;
     const gap = px * (abbr ? 0.12 : LABEL_SPACING);
     if (spaced) {
       ctx.letterSpacing = `${gap.toFixed(1)}px`;

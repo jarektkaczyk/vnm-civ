@@ -1,0 +1,1068 @@
+{
+ "vintage": "World Bank WDI API and SIPRI Military Expenditure Database 1949-2025 v1.2, retrieved 2026-11-29",
+ "indicators": [
+  {
+   "id": "mil_spend_gdp",
+   "name_en": "Military expenditure",
+   "name_vi": "Chi tiêu quân sự",
+   "year": 2025,
+   "value": 2.1538019334,
+   "unit_en": "% of GDP",
+   "unit_vi": "% GDP",
+   "indicator": "MS.MIL.XPND.GD.ZS",
+   "source": "wb_milex",
+   "series": [
+    {
+     "year": 1987,
+     "value": 3.9537677872
+    },
+    {
+     "year": 1988,
+     "value": 7.1016104157
+    },
+    {
+     "year": 1989,
+     "value": 7.2865126544
+    },
+    {
+     "year": 1990,
+     "value": 7.9108568705
+    },
+    {
+     "year": 1991,
+     "value": 5.5953172461
+    },
+    {
+     "year": 1992,
+     "value": 3.3745883545
+    },
+    {
+     "year": 1993,
+     "value": 2.2586946912
+    },
+    {
+     "year": 1994,
+     "value": 2.6493553049
+    },
+    {
+     "year": 2003,
+     "value": 2.1286411288
+    },
+    {
+     "year": 2004,
+     "value": 2.0143798397
+    },
+    {
+     "year": 2005,
+     "value": 1.7809608523
+    },
+    {
+     "year": 2006,
+     "value": 1.9383645844
+    },
+    {
+     "year": 2007,
+     "value": 2.3047573368
+    },
+    {
+     "year": 2008,
+     "value": 2.0701749392
+    },
+    {
+     "year": 2009,
+     "value": 2.7285204259
+    },
+    {
+     "year": 2010,
+     "value": 1.839338854
+    },
+    {
+     "year": 2011,
+     "value": 1.7552848392
+    },
+    {
+     "year": 2012,
+     "value": 2.4229445177
+    },
+    {
+     "year": 2013,
+     "value": 2.5839047609
+    },
+    {
+     "year": 2014,
+     "value": 2.4115097446
+    },
+    {
+     "year": 2015,
+     "value": 2.5545507639
+    },
+    {
+     "year": 2016,
+     "value": 2.4609351227
+    },
+    {
+     "year": 2017,
+     "value": 2.2763611805
+    },
+    {
+     "year": 2018,
+     "value": 2.223099777
+    },
+    {
+     "year": 2019,
+     "value": 2.1701135791
+    },
+    {
+     "year": 2020,
+     "value": 2.0656891103
+    },
+    {
+     "year": 2021,
+     "value": 2.0537201896
+    },
+    {
+     "year": 2022,
+     "value": 1.7156181369
+    },
+    {
+     "year": 2023,
+     "value": 1.8339660259
+    },
+    {
+     "year": 2024,
+     "value": 1.8032348396
+    },
+    {
+     "year": 2025,
+     "value": 2.1538019334
+    }
+   ]
+  },
+  {
+   "id": "mil_spend_usd",
+   "name_en": "Military expenditure",
+   "name_vi": "Chi tiêu quân sự",
+   "year": 2025,
+   "value": 10487302148.8671,
+   "unit_en": "current US dollars",
+   "unit_vi": "USD hiện hành",
+   "indicator": "MS.MIL.XPND.CD",
+   "source": "wb_milex",
+   "series": [
+    {
+     "year": 1987,
+     "value": 1315597881.75968
+    },
+    {
+     "year": 1988,
+     "value": 1305814501.7955
+    },
+    {
+     "year": 1989,
+     "value": 458562483.898789
+    },
+    {
+     "year": 1990,
+     "value": 511970136.360832
+    },
+    {
+     "year": 1991,
+     "value": 427617814.087875
+    },
+    {
+     "year": 1992,
+     "value": 332970309.40351
+    },
+    {
+     "year": 1993,
+     "value": 297716380.03947
+    },
+    {
+     "year": 1994,
+     "value": 431345012.174325
+    },
+    {
+     "year": 2003,
+     "value": 841930159.385155
+    },
+    {
+     "year": 2004,
+     "value": 915089546.551505
+    },
+    {
+     "year": 2005,
+     "value": 1026426801.35444
+    },
+    {
+     "year": 2006,
+     "value": 1286528866.71418
+    },
+    {
+     "year": 2007,
+     "value": 1784217421.81048
+    },
+    {
+     "year": 2008,
+     "value": 2052177006.78436
+    },
+    {
+     "year": 2009,
+     "value": 2892628815.5358
+    },
+    {
+     "year": 2010,
+     "value": 2707530798.5322
+    },
+    {
+     "year": 2011,
+     "value": 3029527347.90198
+    },
+    {
+     "year": 2012,
+     "value": 4739053197.61859
+    },
+    {
+     "year": 2013,
+     "value": 5522036554.02371
+    },
+    {
+     "year": 2014,
+     "value": 5629704936.63703
+    },
+    {
+     "year": 2015,
+     "value": 6111853627.0624
+    },
+    {
+     "year": 2016,
+     "value": 6326965795.64754
+    },
+    {
+     "year": 2017,
+     "value": 6404624270.5661
+    },
+    {
+     "year": 2018,
+     "value": 6893976431.34141
+    },
+    {
+     "year": 2019,
+     "value": 7256106136.26974
+    },
+    {
+     "year": 2020,
+     "value": 7160003564.80612
+    },
+    {
+     "year": 2021,
+     "value": 7526365988.24341
+    },
+    {
+     "year": 2022,
+     "value": 7093141365.10936
+    },
+    {
+     "year": 2023,
+     "value": 7956802474.20345
+    },
+    {
+     "year": 2024,
+     "value": 8590398540.74765
+    },
+    {
+     "year": 2025,
+     "value": 10487302148.8671
+    }
+   ]
+  },
+  {
+   "id": "mil_personnel",
+   "name_en": "Armed forces personnel",
+   "name_vi": "Quân số lực lượng vũ trang",
+   "year": 2020,
+   "value": 522000,
+   "unit_en": "people",
+   "unit_vi": "người",
+   "indicator": "MS.MIL.TOTL.P1",
+   "source": "wb_personnel",
+   "series": [
+    {
+     "year": 1985,
+     "value": 1027000
+    },
+    {
+     "year": 1989,
+     "value": 1250000
+    },
+    {
+     "year": 1990,
+     "value": 1050000
+    },
+    {
+     "year": 1991,
+     "value": 1040000
+    },
+    {
+     "year": 1992,
+     "value": 857000
+    },
+    {
+     "year": 1993,
+     "value": 857000
+    },
+    {
+     "year": 1994,
+     "value": 700000
+    },
+    {
+     "year": 1995,
+     "value": 622000
+    },
+    {
+     "year": 1996,
+     "value": 622000
+    },
+    {
+     "year": 1997,
+     "value": 557000
+    },
+    {
+     "year": 1998,
+     "value": 524000
+    },
+    {
+     "year": 1999,
+     "value": 524000
+    },
+    {
+     "year": 2000,
+     "value": 524000
+    },
+    {
+     "year": 2001,
+     "value": 524000
+    },
+    {
+     "year": 2002,
+     "value": 524000
+    },
+    {
+     "year": 2003,
+     "value": 524000
+    },
+    {
+     "year": 2005,
+     "value": 495000
+    },
+    {
+     "year": 2006,
+     "value": 495000
+    },
+    {
+     "year": 2007,
+     "value": 495000
+    },
+    {
+     "year": 2008,
+     "value": 495000
+    },
+    {
+     "year": 2009,
+     "value": 495000
+    },
+    {
+     "year": 2010,
+     "value": 522000
+    },
+    {
+     "year": 2011,
+     "value": 522000
+    },
+    {
+     "year": 2012,
+     "value": 522000
+    },
+    {
+     "year": 2013,
+     "value": 522000
+    },
+    {
+     "year": 2014,
+     "value": 522000
+    },
+    {
+     "year": 2015,
+     "value": 522000
+    },
+    {
+     "year": 2016,
+     "value": 522000
+    },
+    {
+     "year": 2017,
+     "value": 522000
+    },
+    {
+     "year": 2018,
+     "value": 522000
+    },
+    {
+     "year": 2019,
+     "value": 522000
+    },
+    {
+     "year": 2020,
+     "value": 522000
+    }
+   ],
+   "note_en": "Latest year published by the World Bank for this indicator is 2020. The source is IISS, The Military Balance, via the World Bank.",
+   "note_vi": "Năm mới nhất Ngân hàng Thế giới công bố cho chỉ tiêu này là 2020. Nguồn gốc là IISS, The Military Balance, qua Ngân hàng Thế giới."
+  }
+ ],
+ "sipri": {
+  "id": "mil_sipri",
+  "name_en": "Military expenditure, SIPRI",
+  "name_vi": "Chi tiêu quân sự, SIPRI",
+  "source": "sipri_milex",
+  "share_of_gdp_pct": [
+   {
+    "year": 1949,
+    "value": null
+   },
+   {
+    "year": 1950,
+    "value": null
+   },
+   {
+    "year": 1951,
+    "value": null
+   },
+   {
+    "year": 1952,
+    "value": null
+   },
+   {
+    "year": 1953,
+    "value": null
+   },
+   {
+    "year": 1954,
+    "value": null
+   },
+   {
+    "year": 1955,
+    "value": null
+   },
+   {
+    "year": 1956,
+    "value": null
+   },
+   {
+    "year": 1957,
+    "value": null
+   },
+   {
+    "year": 1958,
+    "value": null
+   },
+   {
+    "year": 1959,
+    "value": null
+   },
+   {
+    "year": 1960,
+    "value": null
+   },
+   {
+    "year": 1961,
+    "value": null
+   },
+   {
+    "year": 1962,
+    "value": null
+   },
+   {
+    "year": 1963,
+    "value": null
+   },
+   {
+    "year": 1964,
+    "value": null
+   },
+   {
+    "year": 1965,
+    "value": null
+   },
+   {
+    "year": 1966,
+    "value": null
+   },
+   {
+    "year": 1967,
+    "value": null
+   },
+   {
+    "year": 1968,
+    "value": null
+   },
+   {
+    "year": 1969,
+    "value": null
+   },
+   {
+    "year": 1970,
+    "value": null
+   },
+   {
+    "year": 1971,
+    "value": null
+   },
+   {
+    "year": 1972,
+    "value": null
+   },
+   {
+    "year": 1973,
+    "value": null
+   },
+   {
+    "year": 1974,
+    "value": null
+   },
+   {
+    "year": 1975,
+    "value": null
+   },
+   {
+    "year": 1976,
+    "value": null
+   },
+   {
+    "year": 1977,
+    "value": null
+   },
+   {
+    "year": 1978,
+    "value": null
+   },
+   {
+    "year": 1979,
+    "value": null
+   },
+   {
+    "year": 1980,
+    "value": null
+   },
+   {
+    "year": 1981,
+    "value": null
+   },
+   {
+    "year": 1982,
+    "value": null
+   },
+   {
+    "year": 1983,
+    "value": null
+   },
+   {
+    "year": 1984,
+    "value": null
+   },
+   {
+    "year": 1985,
+    "value": null
+   },
+   {
+    "year": 1986,
+    "value": null
+   },
+   {
+    "year": 1987,
+    "value": 3.953768
+   },
+   {
+    "year": 1988,
+    "value": 7.10161
+   },
+   {
+    "year": 1989,
+    "value": 7.286513
+   },
+   {
+    "year": 1990,
+    "value": 7.910857
+   },
+   {
+    "year": 1991,
+    "value": 5.595317
+   },
+   {
+    "year": 1992,
+    "value": 3.374588
+   },
+   {
+    "year": 1993,
+    "value": 2.258695
+   },
+   {
+    "year": 1994,
+    "value": 2.649355
+   },
+   {
+    "year": 1995,
+    "value": null
+   },
+   {
+    "year": 1996,
+    "value": null
+   },
+   {
+    "year": 1997,
+    "value": null
+   },
+   {
+    "year": 1998,
+    "value": null
+   },
+   {
+    "year": 1999,
+    "value": null
+   },
+   {
+    "year": 2000,
+    "value": null
+   },
+   {
+    "year": 2001,
+    "value": null
+   },
+   {
+    "year": 2002,
+    "value": null
+   },
+   {
+    "year": 2003,
+    "value": 2.128641
+   },
+   {
+    "year": 2004,
+    "value": 2.01438
+   },
+   {
+    "year": 2005,
+    "value": 1.780961
+   },
+   {
+    "year": 2006,
+    "value": 1.938365
+   },
+   {
+    "year": 2007,
+    "value": 2.304757
+   },
+   {
+    "year": 2008,
+    "value": 2.070175
+   },
+   {
+    "year": 2009,
+    "value": 2.72852
+   },
+   {
+    "year": 2010,
+    "value": 1.839339
+   },
+   {
+    "year": 2011,
+    "value": 1.755285
+   },
+   {
+    "year": 2012,
+    "value": 2.422945
+   },
+   {
+    "year": 2013,
+    "value": 2.583905
+   },
+   {
+    "year": 2014,
+    "value": 2.41151
+   },
+   {
+    "year": 2015,
+    "value": 2.554551
+   },
+   {
+    "year": 2016,
+    "value": 2.460935
+   },
+   {
+    "year": 2017,
+    "value": 2.276361
+   },
+   {
+    "year": 2018,
+    "value": 2.2231
+   },
+   {
+    "year": 2019,
+    "value": 2.170114
+   },
+   {
+    "year": 2020,
+    "value": 2.065689
+   },
+   {
+    "year": 2021,
+    "value": 2.05372
+   },
+   {
+    "year": 2022,
+    "value": 1.715618
+   },
+   {
+    "year": 2023,
+    "value": 1.833966
+   },
+   {
+    "year": 2024,
+    "value": 1.803235
+   },
+   {
+    "year": 2025,
+    "value": 2.153802
+   }
+  ],
+  "current_usd_million": [
+   {
+    "year": 1949,
+    "value": null
+   },
+   {
+    "year": 1950,
+    "value": null
+   },
+   {
+    "year": 1951,
+    "value": null
+   },
+   {
+    "year": 1952,
+    "value": null
+   },
+   {
+    "year": 1953,
+    "value": null
+   },
+   {
+    "year": 1954,
+    "value": null
+   },
+   {
+    "year": 1955,
+    "value": null
+   },
+   {
+    "year": 1956,
+    "value": null
+   },
+   {
+    "year": 1957,
+    "value": null
+   },
+   {
+    "year": 1958,
+    "value": null
+   },
+   {
+    "year": 1959,
+    "value": null
+   },
+   {
+    "year": 1960,
+    "value": null
+   },
+   {
+    "year": 1961,
+    "value": null
+   },
+   {
+    "year": 1962,
+    "value": null
+   },
+   {
+    "year": 1963,
+    "value": null
+   },
+   {
+    "year": 1964,
+    "value": null
+   },
+   {
+    "year": 1965,
+    "value": null
+   },
+   {
+    "year": 1966,
+    "value": null
+   },
+   {
+    "year": 1967,
+    "value": null
+   },
+   {
+    "year": 1968,
+    "value": null
+   },
+   {
+    "year": 1969,
+    "value": null
+   },
+   {
+    "year": 1970,
+    "value": null
+   },
+   {
+    "year": 1971,
+    "value": null
+   },
+   {
+    "year": 1972,
+    "value": null
+   },
+   {
+    "year": 1973,
+    "value": null
+   },
+   {
+    "year": 1974,
+    "value": null
+   },
+   {
+    "year": 1975,
+    "value": null
+   },
+   {
+    "year": 1976,
+    "value": null
+   },
+   {
+    "year": 1977,
+    "value": null
+   },
+   {
+    "year": 1978,
+    "value": null
+   },
+   {
+    "year": 1979,
+    "value": null
+   },
+   {
+    "year": 1980,
+    "value": null
+   },
+   {
+    "year": 1981,
+    "value": null
+   },
+   {
+    "year": 1982,
+    "value": null
+   },
+   {
+    "year": 1983,
+    "value": null
+   },
+   {
+    "year": 1984,
+    "value": null
+   },
+   {
+    "year": 1985,
+    "value": null
+   },
+   {
+    "year": 1986,
+    "value": null
+   },
+   {
+    "year": 1987,
+    "value": 1315.597882
+   },
+   {
+    "year": 1988,
+    "value": 1305.814502
+   },
+   {
+    "year": 1989,
+    "value": 458.562484
+   },
+   {
+    "year": 1990,
+    "value": 511.970136
+   },
+   {
+    "year": 1991,
+    "value": 427.617814
+   },
+   {
+    "year": 1992,
+    "value": 332.970309
+   },
+   {
+    "year": 1993,
+    "value": 297.71638
+   },
+   {
+    "year": 1994,
+    "value": 431.345012
+   },
+   {
+    "year": 1995,
+    "value": null
+   },
+   {
+    "year": 1996,
+    "value": null
+   },
+   {
+    "year": 1997,
+    "value": null
+   },
+   {
+    "year": 1998,
+    "value": null
+   },
+   {
+    "year": 1999,
+    "value": null
+   },
+   {
+    "year": 2000,
+    "value": null
+   },
+   {
+    "year": 2001,
+    "value": null
+   },
+   {
+    "year": 2002,
+    "value": null
+   },
+   {
+    "year": 2003,
+    "value": 841.930159
+   },
+   {
+    "year": 2004,
+    "value": 915.089547
+   },
+   {
+    "year": 2005,
+    "value": 1026.426801
+   },
+   {
+    "year": 2006,
+    "value": 1286.528867
+   },
+   {
+    "year": 2007,
+    "value": 1784.217422
+   },
+   {
+    "year": 2008,
+    "value": 2052.177007
+   },
+   {
+    "year": 2009,
+    "value": 2892.628816
+   },
+   {
+    "year": 2010,
+    "value": 2707.530799
+   },
+   {
+    "year": 2011,
+    "value": 3029.527348
+   },
+   {
+    "year": 2012,
+    "value": 4739.053198
+   },
+   {
+    "year": 2013,
+    "value": 5522.036554
+   },
+   {
+    "year": 2014,
+    "value": 5629.704937
+   },
+   {
+    "year": 2015,
+    "value": 6111.853627
+   },
+   {
+    "year": 2016,
+    "value": 6326.965796
+   },
+   {
+    "year": 2017,
+    "value": 6404.624271
+   },
+   {
+    "year": 2018,
+    "value": 6893.976431
+   },
+   {
+    "year": 2019,
+    "value": 7256.106136
+   },
+   {
+    "year": 2020,
+    "value": 7160.003565
+   },
+   {
+    "year": 2021,
+    "value": 7526.365988
+   },
+   {
+    "year": 2022,
+    "value": 7093.141365
+   },
+   {
+    "year": 2023,
+    "value": 7956.802474
+   },
+   {
+    "year": 2024,
+    "value": 8590.398541
+   },
+   {
+    "year": 2025,
+    "value": 10487.302149
+   }
+  ],
+  "note_en": "SIPRI Military Expenditure Database, Viet Nam row, 1949-2025 v1.2. The workbook leaves 1995-2002 blank. Share of GDP is stored here as a percent (the sheet stores a fraction).",
+  "note_vi": "Cơ sở dữ liệu chi tiêu quân sự SIPRI, dòng Việt Nam, bản 1949-2025 v1.2. File để trống các năm 1995-2002. Tỷ lệ GDP được ghi ở đây theo phần trăm (sheet gốc ghi phân số)."
+ },
+ "peacekeeping": {
+  "id": "peacekeeping",
+  "name_en": "UN peacekeeping personnel",
+  "name_vi": "Lực lượng gìn giữ hòa bình Liên Hợp Quốc",
+  "value": null,
+  "source": "un_peacekeeping",
+  "note_en": "No headcount is shown. The UN dataset page is a script shell, and the monthly country PDF sits behind a browser check, so this build did not read a figure. The official pages are linked in the encyclopedia.",
+  "note_vi": "Không hiển thị quân số. Trang dữ liệu của Liên Hợp Quốc là một lớp script, và PDF theo tháng nằm sau bước kiểm tra trình duyệt, nên bản dựng này không đọc được một con số. Trang chính thức được dẫn trong Bách khoa."
+ },
+ "white_paper": {
+  "id": "white_paper_2019",
+  "name_en": "Viet Nam National Defence (2019)",
+  "name_vi": "Quốc phòng Việt Nam (2019)",
+  "year": 2019,
+  "url": "https://mod.gov.vn/en/intro/vnd/sa-en-dod-dp/sa-en-dv-mf-stqp/17493317-e8da-4830-ba9d-75d7b39df332",
+  "note_en": "The 2019 defence white paper is the Ministry of National Defence's public statement of policy. This map does not quote it: the full text was not read into the build. Open the official page.",
+  "note_vi": "Sách trắng quốc phòng 2019 là văn bản công khai của Bộ Quốc phòng về chính sách. Bản đồ này không trích dẫn vì toàn văn chưa được đọc vào bản dựng. Mở trang chính thức."
+ }
+}

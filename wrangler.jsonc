@@ -1,0 +1,11 @@
+{
+  "name": "vnciv",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./web",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "vnciv.orangecloud.vn", "custom_domain": true }
+  ]
+}

@@ -17,9 +17,9 @@ BBOX = (VN_LON[0] - PAD, VN_LAT[0] - PAD, VN_LON[1] + PAD, VN_LAT[1] + PAD)
 # The attribution the HydroSHEDS licence (Exhibit B) requires with any product that uses the data. THIRD_PARTY_NOTICES
 # holds it with the full licence text that governs the river data.
 EXHIBIT_B = (
-    "This product vnm-civ incorporates data from the HydroSHEDS version 1 database which is \u00a9 World Wildlife "
+    "This product vnciv incorporates data from the HydroSHEDS version 1 database which is \u00a9 World Wildlife "
     "Fund, Inc. (2006-2022) and has been used herein under license. WWF has not evaluated the data as altered and "
-    "incorporated within vnm-civ, and therefore gives no warranty regarding its accuracy, completeness, currency or "
+    "incorporated within vnciv, and therefore gives no warranty regarding its accuracy, completeness, currency or "
     "suitability for any particular purpose. Portions of the HydroSHEDS v1 database incorporate data which are the "
     "intellectual property rights of \u00a9 USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), "
     "UNEP-WCMC (1993), WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and "

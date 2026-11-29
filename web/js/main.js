@@ -1332,6 +1332,13 @@ async function main() {
     modeParams: { get: () => modes.modeParams, enumerable: true },
   });
   window.__app = app;
+  app.hash.register("pedia", {
+    get: () => (pedia.isOpen ? "About this map" : null),
+    set(v) {
+      if (v) pedia.open(v);
+      else pedia.close();
+    },
+  });
 
   // --- go --------------------------------------------------------------------------------------------------------
   renderTopbar(nation);

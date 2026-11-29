@@ -11,25 +11,27 @@
 // loads with a top-level await, so every module that imports this one can call t() at import time.
 
 const doc = typeof document !== "undefined" ? document : null;
-export let LANG = doc?.documentElement?.lang?.toLowerCase().startsWith("vi") ? "vi" : "en";
-/** Path from the page to the site root (web/): "" for the English page, "../" for /vi/. */
-export const ROOT = LANG === "vi" ? "../" : "";
-let LOCALE = LANG === "vi" ? "vi-VN" : "en-GB";
+const pathName = typeof location !== "undefined" ? location.pathname : "";
+/** The English page lives at /en/. Everything else, including /, is Vietnamese. Node (no document) stays English. */
+export const IN_EN = /\/en(\/|$)/.test(pathName);
+export let LANG = !doc ? "en" : ((doc.documentElement?.lang || "").toLowerCase().startsWith("en") || IN_EN ? "en" : "vi");
+/** Path from the page to the site root: "" for /, "../" for /en/. */
+export const ROOT = IN_EN ? "../" : "";
+let LOCALE = LANG === "vi" ? "vi-VN" : "en-US";
 let catalogue = {};
 
-if (LANG === "vi") {
-  try {
-    const r = await fetch(`${ROOT}i18n/vi.json`);
-    if (r.ok) catalogue = await r.json();
-  } catch (err) {
-    console.warn("i18n: the Vietnamese catalogue did not load", err);
-  }
+try {
+  const file = LANG === "vi" ? "vi.json" : "en.json";
+  const r = await fetch(`${ROOT}i18n/${file}`);
+  if (r.ok) catalogue = await r.json();
+} catch (err) {
+  console.warn("i18n: the catalogue did not load", err);
 }
 
 /** Switch language and catalogue (tests, tools). The page itself never switches: each language has its own URL. */
 export function setLocale(lang, cat = {}) {
   LANG = lang === "vi" ? "vi" : "en";
-  LOCALE = LANG === "vi" ? "vi-VN" : "en-GB";
+  LOCALE = LANG === "vi" ? "vi-VN" : "en-US";
   catalogue = cat || {};
   NF.clear();
 }
@@ -72,8 +74,17 @@ function lookup(k) {
 export function t(key, vars) {
   if (key == null) return "";
   const k = String(key);
-  const hit = LANG === "vi" ? lookup(k) : null;
-  return localizeDates(fill(typeof hit === "string" && hit ? hit : k, vars));
+  const hit = lookup(k);
+  const text = typeof hit === "string" && hit ? hit : k;
+  return localizeDates(fill(text, vars));
+}
+
+/** A province or city name: the proper name stays in Vietnamese; only the unit type is translated. */
+export function placeName(st) {
+  const base = st?.name || "";
+  if (!base) return "";
+  if (LANG === "en") return st.type === "city" ? `${base} City` : `${base} Province`;
+  return st.type === "city" ? `Thành phố ${base}` : `Tỉnh ${base}`;
 }
 
 /** CLDR plural category: English one/other; Vietnamese has only other. */
@@ -183,15 +194,13 @@ export function localizeDates(text) {
 
 // ---------------------------------------------------------------- the other language
 
-/** The URL of the current view in `lang`: same page, same hash. */
+/** The URL of the current view in `lang`. Vietnamese is /, English is /en/. The hash is kept. */
 export function langHref(lang, loc = typeof location !== "undefined" ? location : null) {
-  if (!loc) return lang === "vi" ? "vi/" : "./";
-  const path = loc.pathname;
-  const isVi = /\/vi(\/|$)/.test(path);
-  let target = path;
-  if (lang === "vi" && !isVi) target = path.replace(/\/?(index\.html)?$/, "/") + "vi/";
-  if (lang === "en" && isVi) target = path.replace(/\/vi(\/(index\.html)?)?$/, "/");
-  return target + (loc.search || "") + (loc.hash || "");
+  const hash = loc?.hash || "";
+  if (!loc) return lang === "en" ? "en/" : "./";
+  const inEn = /\/en(\/|$)/.test(loc.pathname || "");
+  if (lang === "en") return (inEn ? "./" : "en/") + hash;
+  return (inEn ? "../" : "./") + hash;
 }
 
 export { LOCALE };

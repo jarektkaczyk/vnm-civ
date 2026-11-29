@@ -132,8 +132,9 @@ class ExtractTest(unittest.TestCase):
         web = self.make_site({})
         full = {k: "x " + k for k in i18n.all_keys(web)}
         (web / "i18n" / "vi.json").write_text(json.dumps(full), encoding="utf-8")
+        (web / "i18n" / "en.json").write_text(json.dumps({k: k for k in full}), encoding="utf-8")
         i18n._CACHE.clear()
-        self.assertEqual([lv for lv, _ in i18n_check.check(web / "data")], ["PASS"])
+        self.assertEqual([lv for lv, _ in i18n_check.check(web / "data")], ["PASS", "PASS"])
 
     def test_placeholder_problems(self):
         probs = i18n.placeholder_problems({"{a} and {b}": "{a} v\u00e0 {c}", "Bold": "<b>\u0110\u1eadm</b>", "Fine {n}": "T\u1ed1t {n}"})
@@ -145,15 +146,15 @@ const m = await import(process.argv[1]);
 const en = {
   t: m.t("Median age"), num: m.num(1866929), pct: m.pct(0.163), compact: m.compact(3.92e12), money: m.money(3.92e12),
   date: m.date("2026-06-30"), month: m.date("2026-10"), plural: [1, 2].map((n) => m.t.plural(n, {one: "{n} town", other: "{n} towns"})),
-  href: m.langHref("vi", {pathname: "/vn-civ/", search: "", hash: "#city=uc1"}),
-  bare: m.langHref("vi", {pathname: "/vn-civ", search: "", hash: ""}), year: m.t("{name} in {year}", {name: "X", year: 2024}),
+  href: m.langHref("en", {pathname: "/", search: "", hash: "#city=uc1"}),
+  bare: m.langHref("en", {pathname: "/", search: "", hash: ""}), year: m.t("{name} in {year}", {name: "X", year: 2024}),
 };
 m.setLocale("vi", JSON.parse(process.argv[2]));
 const vi = {
   t: m.t("Median age"), vars: m.t("{name} in {year}", {name: "Hue", year: 2025}), missing: m.t("Not there"),
   num: m.num(1866929), dec: m.num(12.5, 1), pct: m.pct(0.163), mln: m.compact(18.6e6),
   plural: [1, 5].map((n) => m.t.plural(n, {one: "{n} town", other: "{n} towns"})),
-  href: m.langHref("en", {pathname: "/vn-civ/vi/", search: "", hash: "#lens=hdi"}),
+  href: m.langHref("vi", {pathname: "/en/", search: "", hash: "#lens=hdi"}),
 };
 console.log(JSON.stringify({en, vi}));
 """
@@ -171,10 +172,10 @@ class BrowserI18nTest(unittest.TestCase):
         en = self.out["en"]
         self.assertEqual(en["t"], "Median age")
         self.assertEqual((en["num"], en["pct"], en["compact"], en["money"]), ("1,866,929", "16.3%", "3.92T", f"3.92T{NBSP}\u20ab"))
-        self.assertEqual((en["date"], en["month"]), ("30 June 2026", "October 2026"))
+        self.assertEqual((en["date"], en["month"]), ("June 30, 2026", "October 2026"))
         self.assertEqual(en["plural"], ["1 town", "2 towns"])
-        self.assertEqual(en["href"], "/vn-civ/vi/#city=uc1")
-        self.assertEqual((en["bare"], en["year"]), ("/vn-civ/vi/", "X in 2024"))
+        self.assertEqual(en["href"], "en/#city=uc1")
+        self.assertEqual((en["bare"], en["year"]), ("en/", "X in 2024"))
 
     def test_vietnamese(self):
         vi = self.out["vi"]
@@ -183,7 +184,7 @@ class BrowserI18nTest(unittest.TestCase):
         self.assertEqual((vi["num"], vi["dec"], vi["pct"]), ("1.866.929", "12,5", "16,3%"))
         self.assertEqual(vi["mln"], f"18,6{NBSP}tri\u1ec7u")
         self.assertEqual(vi["plural"], ["1 \u0111\u00f4 th\u1ecb", "5 \u0111\u00f4 th\u1ecb"])
-        self.assertEqual(vi["href"], "/vn-civ/#lens=hdi")
+        self.assertEqual(vi["href"], "../#lens=hdi")
 
 
 class DatePatternTest(unittest.TestCase):

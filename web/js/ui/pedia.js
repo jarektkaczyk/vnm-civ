@@ -36,8 +36,8 @@ export function initPedia(data) {
       <p>${th(t("This is real Vietnam, the Civ way. Every tile, town and number comes from public data, listed under {sources}."), { sources: `<i>${esc(t("Sources"))}</i>` })}</p>
       <h4>${esc(t("How it is built"))}</h4>
       <p>${esc(t("The country is projected (Albers equal-area) and cut into {cols} by {rows} hexes, each {size} km corner to corner. Each hex belongs to the province under most of its sample points. Terrain comes from the elevation and land-cover samples inside each hex.", { cols: data.world.grid.cols, rows: data.world.grid.rows, size: data.world.grid.radius * 2 }))}</p>
-      <p>${esc(t("The map shows the 34 provinces and centrally run cities in force since 1 July 2025. Each of them joins one or more of the 63 provinces of before, whole; their old borders show as thin lines inside the new ones."))}</p>
-      <p>${esc(t("The Ho\xe0ng Sa and Tr\u01b0\u1eddng Sa archipelagos are part of \u0110\xe0 N\u1eb5ng and Kh\xe1nh H\xf2a. Their islands are smaller than a hex, so each one is drawn as a mark."))}</p>
+      <p>${esc(t("The map shows the 34 provinces and centrally run cities in force now: 25 provinces and 9 cities. Ho\xe0ng Sa is drawn with \u0110\xe0 N\u1eb5ng and Tr\u01b0\u1eddng Sa with Kh\xe1nh H\xf2a. The map does not draw a layer of the provinces from before 1 July 2025."))}</p>
+      <p>${esc(t("Three units became centrally run cities in 2026: \u0110\u1ed3ng Nai (Resolution 30/2026/QH16, 24 April 2026), Qu\u1ea3ng Ninh (Resolution 36/2026/QH16, 24 August 2026) and B\u1eafc Ninh (Resolution 39/2026/QH16, 24 August 2026)."))}</p>
       <h4>${esc(t("How to read it"))}</h4>
       <p><b>${esc(t("Positions are schematic."))}</b> ${esc(t("A hex is a few kilometres wide, so a town or a power station sits on the hex that holds it, not at its exact address. Rivers, coasts and borders follow the hexes."))}</p>
       <p><b>${esc(t("Missing data stays missing."))}</b> ${esc(t("When a figure is not published for a place, the map shows a dash or leaves the place uncoloured. It never shows a zero or a guess."))}</p>
@@ -46,7 +46,8 @@ export function initPedia(data) {
       <p>${esc(t("Drag, the arrow keys or WASD pan the map. Scroll, + and - or a double-click zoom. Click a town or a province to open it. Press / to search, L to change the lens, R to show or hide resources, ? for every shortcut and Esc to close."))}</p>
       <p>${th(t("The address bar always holds a link to what you are looking at. Use {share} to copy it or to download a picture."), { share: `<i>${esc(t("Share"))}</i>` })}</p>
       <h4>${esc(t("Credits"))}</h4>
-      <p>${th(t("This map uses code from {link} under the MIT licence."), { link: ext("https://karpathy.ai/usaciv/", "usaciv") })}</p>
+      <p>${th(t("Built on {vnm}, which is built on {usa}. Both are MIT."), { vnm: ext("https://github.com/jarektkaczyk/vnm-civ", "vnm-civ"), usa: ext("https://karpathy.ai/usaciv/", "usaciv") })}</p>
+      <p>${th(t("What changed from that map is listed in {changes}."), { changes: ext("CHANGES-FROM-UPSTREAM.md", t("the change list")) })}</p>
       <p>${esc(t("Map data from OpenStreetMap contributors (ODbL)."))}</p>`,
     Yields: () => `
       ${h2("y-gold", "\u{1f4b0}", t("Output"))}
@@ -57,8 +58,10 @@ export function initPedia(data) {
     Provinces: () => `
       ${h2("terrain", "\u{1f5fa}\ufe0f", t("Provinces"))}
       <p>${esc(t("Click any land hex without a town to open its province. A province's figures are those the National Statistics Office publishes for it on the borders of 2025 ({vintage}).", { vintage: t(data.nation.vintage) }))}</p>
-      <p>${esc(t("Six of the 34 units are centrally run cities: H\xe0 N\u1ed9i, H\u1ea3i Ph\xf2ng, Hu\u1ebf, \u0110\xe0 N\u1eb5ng, H\u1ed3 Ch\xed Minh and C\u1ea7n Th\u01a1. A city takes in its countryside, so its figures cover far more than the built-up town."))}</p>
+      <p>${esc(t("Nine of the 34 units are centrally run cities: H\xe0 N\u1ed9i, Qu\u1ea3ng Ninh, B\u1eafc Ninh, H\u1ea3i Ph\xf2ng, Hu\u1ebf, \u0110\xe0 N\u1eb5ng, \u0110\u1ed3ng Nai, H\u1ed3 Ch\xed Minh and C\u1ea7n Th\u01a1. A city takes in its countryside, so its figures cover far more than the built-up town."))}</p>
       <p>${th(t("{ranks} (\"#3 of 34\") compare the 34 provinces; 1 is the largest."), { ranks: `<b>${esc(t("Ranks"))}</b>` })}</p>
+      <h4>${esc(t("Districts"))}</h4>
+      <p>${esc(t("Where a town's jobs concentrate, the panel names a modern district: Tech Park, University & Research, Financial District, Industrial Zone, Container Port, Tourism Zone, Culture & Entertainment, Agri-tech Zone or Logistics Hub. The name is a reading of the jobs, not an official boundary."))}</p>
       <h4>${esc(t("Towns"))}</h4>
       <p>${esc(t("Towns are the urban centres of the Global Human Settlement Layer: places where at least 50,000 people live close together. Their population is the estimate for 2025. The administrative centre of every province is shown too."))}</p>
       ${data.states ? "" : `<p class="muted">${esc(t("This data build has no province statistics."))}</p>`}`,
@@ -85,7 +88,7 @@ export function initPedia(data) {
     },
     Lenses: () => `
       ${h2("layers", "\u25a4", t("Lenses"))}
-      <p>${esc(t("Lenses recolour the map by one measure. Most measures are published per province: every hex of the province shows its value. Measures of the 2019 census exist only for the 63 provinces of that time, and the legend says so. Land, climate and night-light measures are computed for each hex from gridded data."))}</p>
+      <p>${esc(t("Lenses recolour the map by one measure. A province lens paints every hex of that province with the published figure. A hex lens is computed from a grid: population, land cover, elevation or typhoons. A missing figure stays blank."))}</p>
       <p>${esc(t("The legend shows how many hexes fall at each value. Hover or drag on it to show only that range on the map."))}</p>
       ${(data.lenses.groups || [{ id: null, name: "" }]).map((g) => {
         const ls = data.lenses.lenses.filter((l) => !g.id || l.group === g.id);
@@ -163,12 +166,24 @@ export function initPedia(data) {
         <p>${esc(t(s.description))}<br>
         <span class="muted">${esc(t(s.publisher))} \u00b7 ${esc(t(s.license))}${s.vintage ? " \u00b7 " + esc(t(s.vintage)) : ""} \u00b7
         <a href="${esc(s.homepage)}" target="_blank" rel="noopener">${esc(t("homepage"))}</a></span></p>
-        <table>${(s.files || []).map((f) => `<tr><td><code>${esc(f.url)}</code></td><td class="muted" style="white-space:nowrap">${esc(date((f.retrieved || "").slice(0, 10)))}<br>${esc(num((f.bytes || 0) / 1e6, 1))} MB</td></tr>`).join("")}</table>`).join("")}`,
+        <table>${(s.files || []).map((f) => `<tr><td><code>${esc(f.url)}</code>${f.sha256 ? `<br><span class="muted">SHA-256 ${esc(String(f.sha256))}</span>` : ""}</td><td class="muted" style="white-space:nowrap">${esc(date((f.retrieved || "").slice(0, 10)))}<br>${esc(num((f.bytes || 0) / 1e6, 1))} MB</td></tr>`).join("")}</table>`).join("")}`,
+    Defence: () => `
+      ${h2("pedia", "\u{1f6e1}\ufe0f", t("Defence"))}
+      <p>${esc(t("Defence is a national panel, opened from the Defence & Maritime Security advisor. It is not a lens and it does not colour provinces."))}</p>
+      <p>${esc(t("Spending and personnel are the World Bank series MS.MIL.XPND.GD.ZS, MS.MIL.XPND.CD and MS.MIL.TOTL.P1. The long spending series is the Viet Nam row of the SIPRI Military Expenditure Database, 1949-2025 v1.2, which leaves 1995-2002 blank. Personnel is shown for 2020 because that is the latest year in the series."))}</p>
+      <p>${esc(t("The 2019 defence white paper is linked, not quoted. UN peacekeeping headcount is left blank when the monthly file cannot be read. There is no ranking of military power, no base and no weapon on the map."))}</p>
+      <p><a href="https://peacekeeping.un.org/en/troop-and-police-contributors" target="_blank" rel="noopener">${esc(t("UN peacekeeping contributors"))}</a></p>`,
+    "What changed": () => `
+      ${h2("pedia", "\u{1f4d6}", t("What changed"))}
+      <p>${esc(t("VNciv is a separate map. The full list of what it keeps, replaces and drops, in Vietnamese and English, is the change list."))}</p>
+      <p><a href="CHANGES-FROM-UPSTREAM.md">${esc(t("Open the change list"))}</a></p>
+      <p>${esc(t("In short: 34 current provinces only, Vietnamese by default, a modern set of advisors, yearbook and PCI lenses with the table cited, and a national defence panel."))}</p>`,
   };
   // Page ids stay English (other modules open pages by id); the nav shows the translated title.
   const TITLE = {
     "About this map": t("About this map"), Yields: t("Output"), Provinces: t("Provinces"), Terrain: t("Terrain"),
     Lenses: t("Lenses"), Resources: t("Resources"), "Moving layers": t("Moving layers"), Sources: t("Sources"),
+    Defence: t("Defence"), "What changed": t("What changed"),
   };
 
   let current = null;

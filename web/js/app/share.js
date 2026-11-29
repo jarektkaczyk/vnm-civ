@@ -8,12 +8,12 @@ import { esc } from "../format.js";
 // (crawlers read no JS); keep them equal. Shared images print it without the scheme. When left empty, the page's own
 // host and path are used, except on a local dev server, where SITE_FALLBACK is printed.
 // A placeholder: this map has no public address. Set it only if the map is ever published.
-export const SITE_URL = "https://softonsofa.com/vnm-civ/";
-const SITE_FALLBACK = "vn-civ";
+export const SITE_URL = "https://vnciv.orangecloud.vn/";
+const SITE_FALLBACK = "vnciv.orangecloud.vn";
 
 export function siteLabel() {
   // The Vietnamese page prints its own address (the site address plus /vi).
-  if (SITE_URL) return SITE_URL.replace(/^https?:\/\//, "").replace(/\/$/, "") + (LANG === "vi" ? "/vi" : "");
+  if (SITE_URL) return SITE_URL.replace(/^https?:\/\//, "").replace(/\/$/, "") + (LANG === "en" ? "/en" : "");
   try {
     const { hostname, host, pathname } = location;
     const local = !hostname || /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(hostname) || /\.(localhost|test|local)$/.test(hostname);
@@ -28,7 +28,7 @@ export function siteLabel() {
 export const IMG_W = 1600;
 export const IMG_H = 900;
 export const CAPTION_H = 118;
-const SERIF = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
+const SERIF = '"Be Vietnam Pro", "Segoe UI", system-ui, sans-serif';
 const SANS = '-apple-system, "Segoe UI", system-ui, sans-serif';
 const CREDIT = t("Map data \u00a9 OpenStreetMap contributors");
 

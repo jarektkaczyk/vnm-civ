@@ -1,34 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://eu-assets.i.posthog.com https://static.cloudflareinsights.com; connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com https://cloudflareinsights.com; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; style-src 'self' 'unsafe-inline'">
-  <title>Vietnam, the Civ way</title>
-  <meta name="description" content="Real Vietnam, the Civ way: hex terrain, the 34 provinces, towns, lenses and advisors. Every number from public data.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; style-src 'self' 'unsafe-inline'">
+  <title>VNciv — Việt Nam bằng số liệu công khai</title>
+  <meta name="description" content="VNciv: bản đồ lục giác của 34 tỉnh, thành phố hiện nay. Mọi con số có nguồn. Tiếng Việt là mặc định.">
   <!-- Absolute URLs repeat SITE_URL from js/app/share.js and pipeline/build/pages.py: change them together. The Vietnamese page
        (pages.py) swaps canonical, og:url and the locale. og-image.jpg is a 1200x630 render of the home view. -->
-  <link rel="canonical" href="https://softonsofa.com/vnm-civ/">
-  <link rel="alternate" hreflang="en" href="https://softonsofa.com/vnm-civ/">
-  <link rel="alternate" hreflang="vi" href="https://softonsofa.com/vnm-civ/vi/">
-  <link rel="alternate" hreflang="x-default" href="https://softonsofa.com/vnm-civ/">
+  <link rel="canonical" href="https://vnciv.orangecloud.vn/">
+  <link rel="alternate" hreflang="vi" href="https://vnciv.orangecloud.vn/">
+  <link rel="alternate" hreflang="en" href="https://vnciv.orangecloud.vn/en/">
+  <link rel="alternate" hreflang="x-default" href="https://vnciv.orangecloud.vn/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Vietnam">
-  <meta property="og:title" content="Vietnam, the Civ way">
-  <meta property="og:description" content="Real Vietnam, the Civ way: hex terrain, the 34 provinces, towns, lenses and advisors. Every number from public data.">
-  <meta property="og:url" content="https://softonsofa.com/vnm-civ/">
-  <meta property="og:image" content="https://softonsofa.com/vnm-civ/og-image.jpg">
+  <meta property="og:site_name" content="VNciv">
+  <meta property="og:title" content="VNciv — Việt Nam bằng số liệu công khai">
+  <meta property="og:description" content="Bản đồ lục giác của 34 tỉnh, thành phố hiện nay. Mọi con số có nguồn.">
+  <meta property="og:url" content="https://vnciv.orangecloud.vn/">
+  <meta property="og:image" content="https://vnciv.orangecloud.vn/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hex map of Vietnam with town banners">
-  <meta property="og:locale" content="en_GB">
-  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Vietnam, the Civ way">
-  <meta name="twitter:description" content="Real Vietnam, the Civ way: hex terrain, the 34 provinces, towns, lenses and advisors. Every number from public data.">
-  <meta name="twitter:image" content="https://softonsofa.com/vnm-civ/og-image.jpg">
+  <meta name="twitter:title" content="VNciv — Việt Nam bằng số liệu công khai">
+  <meta name="twitter:description" content="Bản đồ lục giác của 34 tỉnh, thành phố hiện nay. Mọi con số có nguồn.">
+  <meta name="twitter:image" content="https://vnciv.orangecloud.vn/og-image.jpg">
   <meta name="twitter:image:alt" content="Hex map of Vietnam with town banners">
-  <meta name="theme-color" content="#0f2233">
+  <meta name="theme-color" content="#07131c">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l24 14v28L32 60 8 46V18z' fill='%230b1a26'/%3E%3Cpath d='M32 7.5l21 12.2v24.6L32 56.5 11 44.3V19.7z' fill='%23c9a45c'/%3E%3Cpath d='M32 11l18 10.5v21L32 53 14 42.5v-21z' fill='%231d7a8c'/%3E%3Cpath d='M32 17v18l9-3.5z' fill='%23f4ecd8'/%3E%3C/svg%3E">
   <style>
     .text-version { position: fixed; z-index: 9; top: calc(var(--topbar-h, 40px) + 6px); left: calc(12px + var(--dock-left, 0px));
@@ -45,40 +45,52 @@
   </style>
   <script type="module" src="js/app/analytics.js"></script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/vnciv.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "en" || q === "vi") { try { localStorage.setItem("vnciv.lang", q); } catch (e) {} }
+      var want = q;
+      try { want = want || localStorage.getItem("vnciv.lang"); } catch (e) {}
+      var inEn = /\/en(\/|$)/.test(location.pathname);
+      if (want === "en" && !inEn) location.replace("en/" + location.hash);
+      if (want === "vi" && inEn) location.replace("../" + location.hash);
+    })();
+  </script>
 </head>
 <body>
   <noscript><div class="nojs"><div>
-    <h1>Vietnam, the Civ way</h1>
-    <p>This map draws real Vietnam, the Civ way: hex terrain, the 34 provinces, towns, lenses and a council of advisors. Every number comes from public data. It needs JavaScript.</p>
+    <h1>VNciv</h1>
+    <p>Bản đồ lục giác của 34 tỉnh, thành phố hiện nay. Mọi con số có nguồn. Trang này cần JavaScript.</p>
   </div></div></noscript>
   <header id="topbar">
-    <div class="brand" title="Vietnam, the Civ way"><svg class="brand-emblem" aria-hidden="true" viewBox="0 0 64 64" width="26" height="26"><path d="M32 4l24 14v28L32 60 8 46V18z" fill="#0b1a26"/><path d="M32 7.5l21 12.2v24.6L32 56.5 11 44.3V19.7z" fill="#c9a45c"/><path d="M32 11l18 10.5v21L32 53 14 42.5v-21z" fill="#1d7a8c"/><path d="M20 40c4-2 8 2 12 0s8 2 12 0" fill="none" stroke="#f4ecd8" stroke-width="2.4" stroke-linecap="round"/><path d="M32 17v18l9-3.5z" fill="#f4ecd8"/><path d="M32 17l-8 15 8 3z" fill="#e2bf6e"/></svg><span class="brand-words"><span class="brand-text">Vietnam</span><i class="brand-tag">Vietnam, the Civ way</i></span></div>
-    <div id="yields" class="yields" aria-label="National figures"></div>
+    <div class="brand" title="VNciv"><svg class="brand-emblem" aria-hidden="true" viewBox="0 0 64 64" width="28" height="28"><rect x="6" y="6" width="52" height="52" rx="14" fill="#102033"/><path d="M32 14 48 23v18L32 50 16 41V23z" fill="none" stroke="#3dd6c6" stroke-width="2.4"/><path d="M32 22v20M24 28l8-6 8 6" fill="none" stroke="#7eb6ff" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-words"><span class="brand-text">VNciv</span><i class="brand-tag">34 tỉnh, thành phố</i></span></div>
+    <div id="yields" class="yields" aria-label="Số liệu cả nước"></div>
     <div class="spacer"></div>
     <div class="search" role="search">
       <span class="search-ic" aria-hidden="true"></span>
-      <input id="search-input" type="search" placeholder="Search towns and provinces" autocomplete="off" spellcheck="false"
-        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Search towns and provinces (/ or Ctrl K)">
+      <input id="search-input" type="search" placeholder="Tìm đô thị và tỉnh, thành phố" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Tìm đô thị và tỉnh, thành phố">
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
     </div>
     <div id="turn" class="turn"></div>
     <div class="tb-buttons">
-      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Share this view" title="Share: copy a link or download an image"></button>
-      <button id="btn-help" class="btn btn-icon" aria-label="Keyboard and mouse help" title="Help (?)"></button>
-      <button id="btn-pedia" class="btn" aria-label="Open the Almanac" title="What every number means and where it comes from"></button>
+      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Chia sẻ khung nhìn này" title="Chia sẻ: sao chép liên kết hoặc tải ảnh"></button>
+      <button id="btn-help" class="btn btn-icon" aria-label="Phím tắt và chuột" title="Trợ giúp (?)"></button>
+      <button id="btn-pedia" class="btn" aria-label="Mở Bách khoa dữ liệu" title="Mỗi con số nghĩa là gì và lấy từ đâu"></button>
     </div>
-    <nav id="lang-switch" class="lang-switch" aria-label="Language"><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a><a href="vi/" hreflang="vi" lang="vi" data-lang="vi">VI</a></nav>
+    <nav id="lang-switch" class="lang-switch" aria-label="Ngôn ngữ"><a href="./" hreflang="vi" lang="vi" data-lang="vi" aria-current="page">VI</a><a href="en/" hreflang="en" lang="en" data-lang="en">EN</a></nav>
   </header>
 
-  <canvas id="map" role="img" aria-label="Hex map of Vietnam"></canvas>
+  <canvas id="map" role="img" aria-label="Bản đồ lục giác Việt Nam"></canvas>
 
   <div id="tooltip" class="tooltip" hidden></div>
   <aside id="city-panel" class="panel" hidden role="region" aria-label="Details"></aside>
 
   <div id="lens-area">
-    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Choose a lens"></div>
-    <div id="legend" class="panel legend" hidden role="group" aria-label="Lens legend"></div>
-    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Map lenses">
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Chọn lớp bản đồ"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="Chú giải lớp bản đồ"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Lớp bản đồ">
       <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Resources on tiles (R)" title="Show or hide resources on tiles (R)" hidden></button>
       <div id="lens-quick" class="lens-quick"></div>
       <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
@@ -95,9 +107,9 @@
   <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <div id="pedia" class="modal" hidden>
-    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="Almanac">
-      <button class="close icon-btn" data-close aria-label="Close the Almanac">&#x2715;</button>
-      <nav id="pedia-nav" aria-label="Almanac pages"></nav>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="Bách khoa dữ liệu">
+      <button class="close icon-btn" data-close aria-label="Đóng Bách khoa">&#x2715;</button>
+      <nav id="pedia-nav" aria-label="Trang Bách khoa"></nav>
       <article id="pedia-body"></article>
     </div>
   </div>
@@ -106,7 +118,7 @@
     <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
   </div>
 
-  <div id="loading"><span class="ld-title">Vietnam</span><i>Surveying the land...</i></div>
+  <div id="loading"><span class="ld-title">VNciv</span><i>Đang dựng bản đồ...</i></div>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

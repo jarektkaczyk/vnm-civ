@@ -60,6 +60,9 @@ export function initLangSwitch(nav = document.getElementById("lang-switch")) {
   };
   for (const a of links) {
     for (const ev of ["pointerdown", "focus", "mouseenter"]) a.addEventListener(ev, sync);
+    a.addEventListener("click", () => {
+      try { localStorage.setItem("vnciv.lang", a.dataset.lang || ""); } catch { /* private mode */ }
+    });
   }
   addEventListener("hashchange", sync);
   sync();

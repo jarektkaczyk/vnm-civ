@@ -1,7 +1,7 @@
 // Top-bar search over towns and provinces (the "states" slot): prefix matches first, then word-prefix, then substring; ties by population.
 import { esc, popShort } from "../format.js";
 import { icon } from "../ui/icon.js";
-import { t } from "../i18n.js";
+import { t, placeName } from "../i18n.js";
 
 const norm = (s) => String(s || "").replace(/[\u0141\u0142]/g, "l").replace(/[\u0110\u0111]/g, "d").normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -31,7 +31,7 @@ export function initSearch(opts) {
   (opts.states || []).forEach((s, index) => {
     if (!s) return;
     entries.push({ kind: "state", index, name: s.name, n: norm(s.name), full: norm(s.abbr), abbr: (s.abbr || "").toLowerCase(),
-      pop: s.population || 0, sub: t(s.type === "city" ? "Centrally run city" : "Province"), label: s.name });
+      pop: s.population || 0, sub: t(s.type === "city" ? "Centrally run city" : "Province"), label: placeName(s) });
   });
 
   let results = [];

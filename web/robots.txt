@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vnciv.orangecloud.vn/sitemap.xml

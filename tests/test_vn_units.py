@@ -17,8 +17,9 @@ class UnitsTest(unittest.TestCase):
 
     def test_kinds_and_codes(self):
         kinds = [k for _, _, k, *_ in U.PROVINCES]
-        self.assertEqual(kinds.count("city"), 6)
-        self.assertEqual(kinds.count("province"), 28)
+        # Nine centrally run cities after Resolutions 30, 36 and 39 of 2026 (Dong Nai, Quang Ninh, Bac Ninh).
+        self.assertEqual(kinds.count("city"), 9)
+        self.assertEqual(kinds.count("province"), 25)
         # Each new code is the code of one of its own former provinces (Decision 19/2025/QD-TTg).
         for code, _, _, _, olds, _ in U.PROVINCES:
             self.assertIn(code, olds)
