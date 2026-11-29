@@ -1,0 +1,71 @@
+name: Deploy VNciv to Cloudflare
+
+on:
+  push:
+    branches: [chatgpt/vnciv-deploy]
+    paths: [.github/workflows/cloudflare-deploy.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vnciv-orangecloud-production
+  cancel-in-progress: false
+
+env:
+  RELEASE_SHA: 82d61e921ff0f66ed1b01ccb10f028fa100a8648
+
+jobs:
+  verify:
+    if: github.repository == 'sycu8/vnciv'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
+      - run: uv run --locked python -m unittest discover -s tests
+      - run: uv run --locked python -m pipeline check
+      - run: uv run --locked python scripts/linkcheck.py
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Deploy the Worker and static assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Set the CLOUDFLARE_API_TOKEN Actions secret}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set the CLOUDFLARE_ACCOUNT_ID Actions secret}"
+          npx --yes wrangler@4.169.1 deploy --config wrangler.jsonc
+      - name: Verify the production site
+        run: |
+          live_dir="$(mktemp -d)"
+          site='https://vnciv.orangecloud.vn'
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 10 "$site/?release=$RELEASE_SHA" -o "$live_dir/vi.html" &&
+               curl -fsS --max-time 10 "$site/en/?release=$RELEASE_SHA" -o "$live_dir/en.html" &&
+               curl -fsS --max-time 10 "$site/data/transboundary-rivers.json?release=$RELEASE_SHA" -o "$live_dir/rivers.json" &&
+               cmp -s web/index.html "$live_dir/vi.html" &&
+               cmp -s web/en/index.html "$live_dir/en.html" &&
+               cmp -s web/data/transboundary-rivers.json "$live_dir/rivers.json"; then
+              printf 'Verified VI, EN and river data at %s for %s\n' "$site" "$RELEASE_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The production hostname did not serve the expected release."
+          exit 1
