@@ -18,6 +18,45 @@ jobs:
         with:
           ref: 82d61e921ff0f66ed1b01ccb10f028fa100a8648
           persist-credentials: false
+      - name: Identify the responding edge and Worker binding
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          host=vnciv.orangecloud.vn
+          report="$(mktemp -d)"
+          curl --silent --show-error --location --max-time 20 --proto '=https' --proto-redir '=https' --dump-header "$report/headers" --output "$report/site" --write-out '%{http_code} %{url_effective}' "https://$host/" > "$report/response" || true
+          api_status="$(curl --silent --show-error --max-time 20 --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" --output "$report/domains" --write-out '%{http_code}' "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/domains?hostname=$host")" || true
+          REPORT="$report" HOST="$host" API_STATUS="$api_status" python3 - <<'PYTHON'
+          from html import unescape
+          import json, os, re
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          p = Path(os.environ["REPORT"])
+          status, _, url = p.joinpath("response").read_text().partition(" ")
+          print(f"::notice title=Public response::{status} from {urlsplit(url).hostname or 'no final host'}")
+          headers = p.joinpath("headers").read_text(errors="replace") if p.joinpath("headers").exists() else ""
+          for key in ("server", "cf-mitigated", "cf-cache-status", "via"):
+              values = re.findall(rf"^{key}:\s*([^
+]+)", headers, re.M | re.I)
+              if values:
+                  print(f"::notice title=Public response {key}::{values[-1][:90]}")
+          body = p.joinpath("site").read_text(errors="replace") if p.joinpath("site").exists() else ""
+          for label, term in (("Cloudflare challenge", r"just a moment|cf_chl_"), ("Cloudflare Access", r"cloudflareaccess\.com|cloudflare access"), ("Cloudflare block page", r"you have been blocked|attention required|error\s+10\d\d")):
+              if re.search(term, body, re.I):
+                  print(f"::notice title=Public response page::{label}")
+          try:
+              data = json.loads(p.joinpath("domains").read_text())
+          except (OSError, ValueError):
+              data = {}
+          binding = next((r for r in (data.get("result") or []) if isinstance(r, dict) and r.get("hostname") == os.environ["HOST"]), None)
+          if binding:
+              print(f"::notice title=Cloudflare custom domain::Bound to {binding.get('service')} ({binding.get('environment')})")
+          else:
+              codes = ", ".join(str(e.get("code")) for e in (data.get("errors") or []))
+              print(f"::notice title=Cloudflare custom domain::HTTP {os.environ['API_STATUS']}, no matching binding in response. Error codes {codes}")
+          PYTHON
       - name: Check production routes and release assets
         shell: bash
         run: |
