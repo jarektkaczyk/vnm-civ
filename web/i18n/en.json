@@ -974,5 +974,16 @@
  "Ranks the {n} provinces; {outside} residents are in the national total but not ranked.": "Ranks the {n} provinces; {outside} residents are in the national total but not ranked.",
  "Table PL 173, one decimal. A printed zero is the published figure, not missing data.": "Table PL 173, one decimal. A printed zero is the published figure, not missing data.",
  "vnciv": "vnciv",
- "Điều hướng": "Navigation"
+ "Điều hướng": "Navigation",
+ "Red River": "Red River",
+ "Yunnan (China) → Lào Cai → Red River Delta": "Yunnan (China) → Lào Cai → Red River Delta",
+ "Upstream flows and sediment affect seasonal flooding and water supply in the Red River Delta.": "Upstream flows and sediment affect seasonal flooding and water supply in the Red River Delta.",
+ "Mekong River": "Mekong River",
+ "Tibetan Plateau → Lancang → Lower Mekong → Mekong Delta": "Tibetan Plateau → Lancang → Lower Mekong → Mekong Delta",
+ "Upstream flows and sediment influence flood seasons and freshwater availability in the Mekong Delta. Local rainfall, tides and water use also affect salinity.": "Upstream flows and sediment influence flood seasons and freshwater availability in the Mekong Delta. Local rainfall, tides and water use also affect salinity.",
+ "Upstream river overview": "Upstream river overview",
+ "Generalized river courses. Line width does not represent discharge.": "Generalized river courses. Line width does not represent discharge.",
+ "Cross-border rivers": "Cross-border rivers",
+ "Red River and Mekong River from upstream to their deltas": "Red River and Mekong River from upstream to their deltas",
+ "River geometry: {source}": "River geometry: {source}"
 }

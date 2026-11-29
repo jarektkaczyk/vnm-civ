@@ -1105,5 +1105,16 @@
  "Đóng Bách khoa": "Đóng Bách khoa",
  "Table PL 173, one decimal. A printed zero is the published figure, not missing data.": "Bảng PL 173, một chữ số thập phân. Số 0 đã in là số công bố, không phải dữ liệu thiếu.",
  "vnciv": "vnciv",
- "Điều hướng": "Điều hướng"
+ "Điều hướng": "Điều hướng",
+ "Red River": "Sông Hồng",
+ "Yunnan (China) → Lào Cai → Red River Delta": "Vân Nam (Trung Quốc) → Lào Cai → Đồng bằng sông Hồng",
+ "Upstream flows and sediment affect seasonal flooding and water supply in the Red River Delta.": "Dòng chảy và phù sa từ thượng nguồn ảnh hưởng đến lũ theo mùa và nguồn nước ở Đồng bằng sông Hồng.",
+ "Mekong River": "Sông Mê Kông",
+ "Tibetan Plateau → Lancang → Lower Mekong → Mekong Delta": "Cao nguyên Tây Tạng → Lan Thương → Hạ lưu Mê Kông → Đồng bằng sông Cửu Long",
+ "Upstream flows and sediment influence flood seasons and freshwater availability in the Mekong Delta. Local rainfall, tides and water use also affect salinity.": "Dòng chảy và phù sa từ thượng nguồn ảnh hưởng đến mùa lũ và nguồn nước ngọt ở Đồng bằng sông Cửu Long. Mưa tại chỗ, mực nước biển lên xuống và việc sử dụng nước cũng ảnh hưởng đến độ mặn.",
+ "Upstream river overview": "Sơ đồ sông và thượng nguồn",
+ "Generalized river courses. Line width does not represent discharge.": "Đường sông đã được giản lược. Độ rộng nét vẽ không biểu thị lưu lượng.",
+ "Cross-border rivers": "Sông xuyên biên giới",
+ "Red River and Mekong River from upstream to their deltas": "Từ thượng nguồn đến đồng bằng của sông Hồng và sông Mê Kông",
+ "River geometry: {source}": "Dữ liệu đường sông: {source}"
 }

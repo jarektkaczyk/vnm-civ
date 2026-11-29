@@ -8,7 +8,7 @@
 // coast/: today's OpenStreetMap coastline and the airport and port areas at close zoom.
 // timelapse/: lenses that play on the motion clock (night lights by year). typhoons/: typhoon tracks year by year.
 // energy/: power plants by year (motion layer and card), operating plants as markers (docs/ENERGY_PORT.md).
-const MODULES = ["./motion/index.js", "./advisors/index.js", "./layers/index.js", "./coast/index.js", "./timelapse/index.js", "./typhoons/index.js"];
+const MODULES = ["./motion/index.js", "./advisors/index.js", "./layers/index.js", "./rivers/index.js", "./coast/index.js", "./timelapse/index.js", "./typhoons/index.js"];
 
 export async function installExtensions(app, list = MODULES) {
   const loads = list.map((spec) => import(spec).then((m) => ({ m }), (err) => ({ err })));

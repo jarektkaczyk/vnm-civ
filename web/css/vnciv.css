@@ -444,3 +444,27 @@ body.vnciv #rail :is(.lens-btn, .btn, .btn-ext) :is(svg, .emoji) { flex: none; }
 @media (min-width: 769px) and (max-height: 820px) {
   :root { --tile: 56px; }
 }
+
+.river-key {
+  position: fixed; z-index: 13;
+  top: calc(var(--topbar-h) + env(safe-area-inset-top) + var(--gap));
+  right: max(var(--gap), env(safe-area-inset-right));
+  width: min(340px, calc(100vw - 2 * var(--gap))); max-height: 45dvh; overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(18, 52, 58, 0.15);
+}
+body:is(.panel-open, .dock-open) .river-key { display: none; }
+.river-key summary { min-height: var(--target); padding: 12px; cursor: pointer; font-weight: 700; }
+.river-key-body { padding: 0 12px 12px; }
+.river-key-body h2 { margin: 0; font-size: var(--fs-3); }
+.river-key-body h2 i {
+  display: inline-block; width: 14px; height: 4px; border-radius: 2px;
+  margin-right: var(--gap); vertical-align: middle; background: var(--river-color);
+}
+.river-key-body p { margin: var(--gap) 0; }
+.river-key-body canvas { display: block; width: 100%; height: auto; background: #e8f0f1; border-radius: 8px; }
+.river-key-body a { display: inline-grid; align-items: center; min-height: var(--target); }
+
+@media (min-width: 769px) {
+  .river-key { max-height: min(70dvh, calc(100dvh - var(--topbar-h) - var(--kpi-height) - 6 * var(--gap))); }
+  body:has(.river-key[open]:not([hidden])) #minimap-wrap { visibility: hidden; }
+}
