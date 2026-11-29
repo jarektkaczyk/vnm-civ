@@ -295,7 +295,6 @@ export function createEngine(app, { reducedMotion = null } = {}) {
   // --- clock bar -----------------------------------------------------------------------------------------------
   function buildBar() {
     const area = document.getElementById("lens-area");
-    const dock = document.getElementById("lens-dock");
     if (!area) return null;
     const el = document.createElement("div");
     el.id = "motion-bar";
@@ -310,7 +309,7 @@ export function createEngine(app, { reducedMotion = null } = {}) {
       <span class="mb-status"></span>
       <span class="mb-speed" role="group" aria-label="${esc(TXT.speed)}">${SPEEDS.map((k) =>
         `<button type="button" data-k="${k}" aria-pressed="false">${k}x</button>`).join("")}</span>`;
-    area.insertBefore(el, dock || null);
+    document.body.append(el);
     const play = el.querySelector(".mb-play");
     play.onclick = () => clock.toggle();
     const scrub = el.querySelector(".mb-scrub");

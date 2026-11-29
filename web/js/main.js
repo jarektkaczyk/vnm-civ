@@ -630,8 +630,15 @@ async function main() {
     onClose: () => clearSelection(),
     onPedia: () => pedia.open("Yields"),
     onState: (idx) => selectState(idx, { fly: true }),
-    onCity: (city) => selectCity(city, { fly: true }),
+    onCity: openCityLink,
   });
+
+  // Banners that represent the entire centrally run city open its province-level statistics.
+  function openCityLink(city) {
+    const idx = city.population_basis === "city" ? stateIndex(w, city.states?.[0]) : -1;
+    if (idx >= 0 && w.raw.states[idx]?.type === "city") return selectState(idx, { fly: true });
+    return selectCity(city);
+  }
 
   function selectCity(city, { fly = true } = {}) {
     if (!city) return clearSelection();
@@ -748,7 +755,8 @@ async function main() {
     return b;
   };
   setBtn("btn-share", `${icon("share", "\u{1f517}", { size: 15 })}<span class="lbl">${t("Share")}</span>`);
-  setBtn("btn-help", icon("help", "?", { size: 15 }));
+  const guideBtn = setBtn("btn-help", `${icon("help", "?", { size: 15 })}<span class="lbl">${t("Map guide")}</span>`);
+  guideBtn?.setAttribute("aria-label", t("Map guide"));
   setBtn("btn-pedia", `${icon("pedia", "\u{1f4d6}", { size: 16 })}<span class="lbl">${t("Almanac")}</span>`);
   const searchIc = document.querySelector(".search-ic");
   if (searchIc) searchIc.innerHTML = icon("search", "\u{1f50d}", { size: 14 });
@@ -757,7 +765,7 @@ async function main() {
     cities,
     states: w.raw.states.map((s, i) => ({ name: states?.[i]?.name || s.name, abbr: s.abbr, population: states?.[i]?.population })),
     onPick(r) {
-      if (r.kind === "city") selectCity(r.city, { fly: true });
+      if (r.kind === "city") openCityLink(r.city);
       else selectState(r.index, { fly: true });
     },
   });
@@ -891,7 +899,7 @@ async function main() {
     nation, states, cities, lenses: lensFile.lenses, lensVintage: lensFile.vintage,
     // A row picked from a report opens the place's panel; keyboard focus follows it there.
     onState: (idx) => { selectState(idx, { fly: true }); focusPanel(); },
-    onCity: (city) => { selectCity(city, { fly: true }); focusPanel(); },
+    onCity: (city) => { openCityLink(city); focusPanel(); },
     onLens: (id) => {
       const lens = lensById.get(id);
       if (!lens) return;
@@ -1122,7 +1130,7 @@ async function main() {
       if (!modes.mode && layerClick()) return;
       if (events.emit("mapclick", ev)) return;
       if (modes.mode && layerClick()) return;
-      if (city) selectCity(city);
+      if (city) openCityLink(city);
       else if (owner >= 0) {
         // On phones the bottom sheet would hide the state, so bring it into the visible part of the map.
         if (owner !== state.selectedState) selectState(owner, { fly: isMobile() });

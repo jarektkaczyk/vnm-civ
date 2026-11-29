@@ -1,0 +1,12 @@
+/* VNciv brand palette, also used in the canvas artwork in js/brand.js. */
+:root {
+  --brand-midnight: #101b2a;
+  --brand-steel: #243a50;
+  --brand-line: #354c63;
+  --brand-mist: #aabccd;
+  --brand-paper: #f4f7f2;
+  --brand-signal: #d8f76c;
+  --brand-ink: #18283a;
+  --brand-muted: #506279;
+  --brand-dark-accent: #395518;
+}

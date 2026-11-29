@@ -12,6 +12,6 @@ export function emblem(adv, size = 48, title = "") {
     </defs>
     <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#${gid})"/>
     <rect x="4.5" y="4.5" width="55" height="55" rx="16" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>
-    <text x="32" y="40" text-anchor="middle" font-family="SVN-Product Sans, sans-serif" font-size="26" font-weight="700" fill="#f4fbff">${esc(letter)}</text>
+    <text x="32" y="40" text-anchor="middle" font-family="Myriad Pro, SVN-Product Sans, sans-serif" font-size="26" font-weight="700" fill="#f4fbff">${esc(letter)}</text>
   </svg>`;
 }
