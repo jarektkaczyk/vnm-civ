@@ -1,3 +1,4 @@
+import { UI_FONT } from "../../typography.js";
 // Product and tech sites (ext/economy): a low round token with the thing itself standing on it, in the same painted
 // style and size as the wonder tiles (render/art/sites.js), but on a white-and-crimson token ("Made in Poland") or a
 // slate-and-teal token ("Tech and games") so the two layers and the wonders read apart. Painted once per (kind, size
@@ -33,7 +34,7 @@ export function drawEconSite(ctx, kind, x, y, size) {
 }
 
 /** A small round number badge at the token's upper right (world units, like drawEconSite). */
-export function drawCountBadge(ctx, n, x, y, size, font = "system-ui, sans-serif") {
+export function drawCountBadge(ctx, n, x, y, size, font = UI_FONT) {
   const r = size * 0.2;
   const bx = x + size * 0.38, by = y - size * 0.42;
   ctx.beginPath();

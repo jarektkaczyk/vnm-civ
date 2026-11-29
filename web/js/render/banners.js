@@ -1,3 +1,5 @@
+import { capitalDiamond } from "./art/city.js";
+import { UI_FONT } from "../typography.js";
 // City banners, drawn in screen space with greedy de-cluttering (selected city first, then biggest cities win).
 //
 //   +------------+----------------------------+---+
@@ -25,8 +27,8 @@ import { isCapital } from "../world.js";
 import { num } from "../i18n.js";
 import { cityIsDot } from "./art/city.js";
 
-const SERIF = '"Be Vietnam Pro", sans-serif';
-const SANS = '"Be Vietnam Pro", sans-serif';
+const SERIF = UI_FONT;
+const SANS = UI_FONT;
 
 // Two layouts: the full plate, and a compact one for the national view where plates crowd each other.
 const LAYOUTS = {
@@ -215,20 +217,6 @@ function bevelFrame(ctx, x, y, w, h, r, metal, well) {
   ctx.lineTo(inner[0] + inner[2] - inner[4], inner[1] + inner[3] - 0.4);
   ctx.stroke();
   return inner;
-}
-
-/** The capital's mark: a small three-pointed gold crown (a plain crown, not a state emblem), r = half width. */
-function star(ctx, cx, cy, r) {
-  const b = cy + r * 0.62, t = cy - r * 0.78, m = cy - r * 0.05;
-  ctx.beginPath();
-  ctx.moveTo(cx - r, b);
-  ctx.lineTo(cx - r, t + r * 0.25);
-  ctx.lineTo(cx - r * 0.5, m);
-  ctx.lineTo(cx, t);
-  ctx.lineTo(cx + r * 0.5, m);
-  ctx.lineTo(cx + r, t + r * 0.25);
-  ctx.lineTo(cx + r, b);
-  ctx.closePath();
 }
 
 /**
@@ -471,10 +459,10 @@ function paintBanner(ctx, ox, oy, W, m, L, col, { selected, showYields, ptr = nu
   ctx.textAlign = "left";
   if (m.capital) {
     const sr = L.star / 2, scx = tx + sr, scy = ty - 0.5;
-    star(ctx, scx, scy + 0.8, sr);
+    capitalDiamond(ctx, scx, scy + 0.8, sr);
     ctx.fillStyle = "rgba(0,0,0,0.7)";
     ctx.fill();
-    star(ctx, scx, scy, sr);
+    capitalDiamond(ctx, scx, scy, sr);
     ctx.fillStyle = vGrad(ctx, scy - sr, scy + sr, ["#fff3b8", "#e6b23c", "#a8761c"]);
     ctx.fill();
     tx += L.star + 3;

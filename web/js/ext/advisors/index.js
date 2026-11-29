@@ -144,7 +144,7 @@ export function install(app) {
 
   // --- top-bar button ---------------------------------------------------------------------------------------------
   const btn = app.ui.addTopButton({
-    id: "btn-advisors", icon: "g-people", label: t("Advisors"), title: t("Advisors: explore the data behind the map"),
+    id: "btn-advisors", icon: "pop", label: t("Advisors"), title: t("Advisors: explore the data behind the map"),
     onClick: () => (app.mode === "advisor" ? app.setMode(null) : app.setMode("advisor", { id: lastId })),
   });
   if (btn) {
@@ -163,7 +163,7 @@ export function install(app) {
     root.innerHTML = `
       <div class="adv-grip" aria-hidden="true"></div>
       <header class="adv-head">
-        <button type="button" class="adv-council-btn" data-adv="council" title="${esc(t("All advisors"))}">${icon("g-people", "\u{1f465}", { size: 14 })}<span>${esc(t("Council"))}</span></button>
+        <button type="button" class="adv-council-btn" data-adv="council" title="${esc(t("All advisors"))}">${icon("pop", "\u{1f465}", { size: 14 })}<span>${esc(t("Council"))}</span></button>
         <nav class="adv-tabs" role="tablist" aria-label="${esc(t("Advisors"))}">${ADVISORS.map((a) => `<button type="button" role="tab" data-adv="${a.id}" aria-selected="false" title="${esc(`${a.name}: ${a.role}`)}" style="--adv:${a.color}">${emblem(a, 30)}<span class="sr-only">${esc(a.name)}</span></button>`).join("")}</nav>
         <button type="button" class="icon-btn adv-close" aria-label="${esc(t("Close the advisors (Esc)"))}" title="${esc(t("Close (Esc)"))}">${icon("close", "\u2715", { size: 12 })}</button>
       </header>

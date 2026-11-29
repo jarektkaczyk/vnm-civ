@@ -11,7 +11,8 @@
 // (borders, resources, state names, fog, selection). web/dev/art.html shows every art piece side by side.
 import { css, smoothstep } from "../color.js";
 import { OCEAN_DEEP_CSS } from "../terrain.js";
-import { LABEL_FONT, LABEL_SPACING, stateIndex, stateOutline } from "../world.js";
+import { stateIndex, stateOutline } from "../world.js";
+import { UI_FONT, provinceLabelSizes } from "../typography.js";
 import { drawIcon, hasIcon } from "../icons.js";
 import { drawTerrainGlyphs, GLYPHS_MIN_RPX } from "./art/terrain.js";
 import { drawCityTile, cityTileVisible, cityIsDot, metroSpill } from "./art/city.js";
@@ -517,7 +518,7 @@ function drawResources(ctx, vp, w, r0, r1, c0, c1, Rpx, filterSpec = null) {
     ctx.globalAlpha = 1;
   }
 
-  ctx.font = "700 12px \"Be Vietnam Pro\", sans-serif";
+  ctx.font = `700 12px ${UI_FONT}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   for (const [[sx, sy, size], n] of extras) {
@@ -580,81 +581,47 @@ function drawBandEdge(ctx, w, r0, r1, c0, c1, s) {
 
 // --- state names (screen space) ------------------------------------------------------------------------------------
 
-export function stateLabelAlpha(lbl, Rpx, s) {
-  const px = lbl.size * s;
-  return smoothstep(8, 13, px) * (1 - smoothstep(13, 22, Rpx));
-}
-
-// Cells per state (for sizing postal-code labels of small states). Cached on w.
-function stateCells(w) {
-  if (!w._stateCells) {
-    const n = new Int32Array(w.raw.states.length);
-    for (const o of w.raw.owner) if (o >= 0) n[o]++;
-    w._stateCells = n;
-  }
-  return w._stateCells;
-}
-
-/** The big province names. `fit` {x0, y0, x1, y1} (screen css px): a label whose box does not lie inside it is skipped. */
-export function drawStateLabels(ctx, vp, w, Rpx, fit = null) {
-  const { s } = vp;
-  const spaced = "letterSpacing" in ctx;
-  const cells = stateCells(w);
+// Measure the complete string so Vietnamese diacritics and the outline fit inside the visible map.
+export function drawStateLabels(ctx, vp, w, Rpx, fit = null, banners = []) {
+  const sizes = provinceLabelSizes();
+  const placed = [];
+  const alpha = 1 - smoothstep(22, 36, Rpx);
+  if (alpha < 0.02) return;
+  ctx.save();
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
-  // Biggest labels first; a label that would collide with one already placed is dropped.
   const order = [...w.stateLabels].sort((a, b) => b.size - a.size);
-  const placed = [];
-  for (const lbl of order) {
-    let a = stateLabelAlpha(lbl, Rpx, s);
-    if (a < 0.02) continue;
-    let px = Math.min(lbl.size * s * 1.18, 128);
-    const abbr = lbl.text.length <= 3;
-    if (abbr) {
-      // Small states (DE, RI, CT, NJ, MD, DC...): a modest postal code that must fit the state on screen.
-      const extent = Math.sqrt(cells[lbl.state] || 1) * Rpx * 1.6;
-      px = Math.min(px, 15, extent * 0.42);
-      if (px < 9) continue;
-      a = Math.min(a, smoothstep(9, 11, px));
-    }
-    const sx = (lbl.x - vp.x0) * s, sy = (lbl.y - vp.y0) * s;
-    if (sx < -600 || sy < -200 || sx > vp.cssW + 600 || sy > vp.cssH + 200) continue;
-    // Axis-aligned box of the rotated text (approximate width from the em estimate).
-    const tw = px * (lbl.text.length * 0.78 + LABEL_SPACING * (lbl.text.length - 1)), th = px * 0.8;
-    const c = Math.abs(Math.cos(lbl.angle)), sn = Math.abs(Math.sin(lbl.angle));
-    const bw = (tw * c + th * sn) / 2, bh = (tw * sn + th * c) / 2;
-    const box = [sx - bw, sy - bh, sx + bw, sy + bh];
-    if (fit && (box[0] < fit.x0 || box[1] < fit.y0 || box[2] > fit.x1 || box[3] > fit.y1)) continue;
-    if (placed.some((p) => box[0] < p[2] && p[0] < box[2] && box[1] < p[3] && p[1] < box[3])) continue;
-    placed.push(box);
+  for (const label of order) {
+    const available = label.size * vp.s;
+    // The smallest readable size can extend slightly past a province edge at overview zoom.
+    const px = sizes.find((size) => size <= available * 1.35);
+    if (!px) continue;
+    const x = (label.x - vp.x0) * vp.s, y = (label.y - vp.y0) * vp.s;
+    if (x < 0 || y < 0 || x > vp.cssW || y > vp.cssH) continue;
+    ctx.font = `700 ${px}px ${UI_FONT}`;
+    const metrics = ctx.measureText(label.text);
+    const stroke = Math.max(2.4, px * 0.14);
+    const halfWidth = Math.max(metrics.actualBoundingBoxLeft, metrics.actualBoundingBoxRight, metrics.width / 2) + stroke;
+    const halfHeight = Math.max(metrics.actualBoundingBoxAscent, metrics.actualBoundingBoxDescent, px / 2) + stroke;
+    const cos = Math.abs(Math.cos(label.angle)), sin = Math.abs(Math.sin(label.angle));
+    const dx = halfWidth * cos + halfHeight * sin, dy = halfWidth * sin + halfHeight * cos;
+    const [left, top, right, bottom] = [x - dx, y - dy, x + dx, y + dy];
+    if (fit && (left < fit.x0 || top < fit.y0 || right > fit.x1 || bottom > fit.y1)) continue;
+    if (banners.some(({ x, y, w, h }) => left < x + w && x < right && top < y + h && y < bottom)) continue;
+    if (placed.some(([l, t, r, b]) => left < r && l < right && top < b && t < bottom)) continue;
+    placed.push([left, top, right, bottom]);
     ctx.save();
-    ctx.translate(sx, sy);
-    ctx.rotate(lbl.angle);
-    ctx.font = `${abbr ? "bold " : ""}${px.toFixed(1)}px ${LABEL_FONT}`;
-    ctx.lineWidth = Math.max(3.2, px * 0.16);
-    ctx.strokeStyle = `rgba(255,255,255,${0.92 * a})`;
-    ctx.fillStyle = `rgba(16,36,44,${0.94 * a})`;
-    const gap = px * (abbr ? 0.12 : LABEL_SPACING);
-    if (spaced) {
-      ctx.letterSpacing = `${gap.toFixed(1)}px`;
-      // letterSpacing also adds space after the last glyph; shift by half of it to stay centred.
-      ctx.strokeText(lbl.text, gap / 2, 0);
-      ctx.fillText(lbl.text, gap / 2, 0);
-      ctx.letterSpacing = "0px";
-    } else {
-      const widths = [...lbl.text].map((ch) => ctx.measureText(ch).width);
-      let x = -(widths.reduce((p, q) => p + q, 0) + gap * (widths.length - 1)) / 2;
-      ctx.textAlign = "left";
-      [...lbl.text].forEach((ch, k) => {
-        ctx.strokeText(ch, x, 0);
-        ctx.fillText(ch, x, 0);
-        x += widths[k] + gap;
-      });
-      ctx.textAlign = "center";
-    }
+    ctx.translate(x, y);
+    ctx.rotate(label.angle);
+    ctx.lineWidth = stroke;
+    ctx.strokeStyle = `rgba(255,255,255,${0.95 * alpha})`;
+    ctx.fillStyle = `rgba(16,36,44,${alpha})`;
+    ctx.strokeText(label.text, 0, 0);
+    ctx.fillText(label.text, 0, 0);
     ctx.restore();
   }
+  ctx.restore();
 }
 
 // --- per-frame overlay ------------------------------------------------------------------------------------------

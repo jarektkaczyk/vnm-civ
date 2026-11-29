@@ -485,9 +485,8 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
     const list = [...toggles.values()].filter((tg) => tg.menu);
     btn.hidden = !list.length;
     const nOn = list.filter(isOn).length;
-    btn.classList.toggle("active", nOn > 0);
     btn.setAttribute("aria-label", t("Map layers ({on} of {total} on)", { on: nOn, total: list.length }));
-    btn.innerHTML = `${glyph("terrain", 15)}<span>${esc(t("Map"))}</span>${nOn ? `<b class="ml-count">${nOn}</b>` : ""}`;
+    btn.innerHTML = `${glyph("terrain", 15)}<span>${esc(t("Map layers"))}</span>`;
     if (pop.hidden) return;
     pop.innerHTML = `<div class="ml-head">${esc(t("Map layers"))}</div>` + list.map((tg) => {
       const on = isOn(tg);

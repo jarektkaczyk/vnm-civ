@@ -8,9 +8,7 @@
   <meta name="description" content="VNciv: bản đồ lục giác của 34 tỉnh, thành phố hiện nay. Mọi con số có nguồn. Tiếng Việt là mặc định.">
   <!-- Absolute URLs repeat SITE_URL from js/app/share.js and pipeline/build/pages.py: change them together. The Vietnamese page
        (pages.py) swaps canonical, og:url and the locale. og-image.jpg is a 1200x630 render of the home view. -->
-  <link rel="preload" href="fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/be-vietnam-pro-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/be-vietnam-pro-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/svn-product-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="https://vnciv.orangecloud.vn/">
   <link rel="alternate" hreflang="vi" href="https://vnciv.orangecloud.vn/">
   <link rel="alternate" hreflang="en" href="https://vnciv.orangecloud.vn/en/">
@@ -35,31 +33,21 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l24 14v28L32 60 8 46V18z' fill='%230b1a26'/%3E%3Cpath d='M32 7.5l21 12.2v24.6L32 56.5 11 44.3V19.7z' fill='%23c9a45c'/%3E%3Cpath d='M32 11l18 10.5v21L32 53 14 42.5v-21z' fill='%231d7a8c'/%3E%3Cpath d='M32 17v18l9-3.5z' fill='%23f4ecd8'/%3E%3C/svg%3E">
   <style>
     .text-version { position: fixed; z-index: 9; top: calc(var(--topbar-h, 40px) + 6px); left: calc(12px + var(--dock-left, 0px));
-      font: italic 12px "Palatino Linotype", Palatino, Georgia, serif; color: #b9ab88; text-decoration: none;
+      font: italic var(--fs-1) var(--sans); color: #b9ab88; text-decoration: none;
       padding: 1px 7px; border-radius: 3px; background: rgba(15, 34, 51, .72); border: 1px solid rgba(201, 164, 92, .35); }
     .text-version:hover, .text-version:focus-visible { color: #ecd08e; border-color: #c9a45c; }
     body.dock-open .text-version { display: none; }
     @media (max-width: 700px) { .text-version { left: auto; right: 8px; } }
     .nojs { position: fixed; inset: 0; z-index: 60; overflow: auto; padding: 48px 20px; background: #0f2233; color: #efe4c6;
-      font: 17px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; }
+      font: var(--fs-3)/1.55 var(--sans); }
     .nojs > div { max-width: 640px; margin: 0 auto; }
-    .nojs h1 { font: normal 34px "Palatino Linotype", Palatino, Georgia, serif; color: #ecd08e; margin: 0 0 12px; }
+    .nojs h1 { font: normal var(--fs-5) var(--sans); color: #ecd08e; margin: 0 0 12px; }
     .nojs a { color: #ecd08e; }
   </style>
   <script type="module" src="js/app/analytics.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/vnciv.css">
-  <script>
-    (function () {
-      var q = new URLSearchParams(location.search).get("lang");
-      if (q === "en" || q === "vi") { try { localStorage.setItem("vnciv.lang", q); } catch (e) {} }
-      var want = q;
-      try { want = want || localStorage.getItem("vnciv.lang"); } catch (e) {}
-      var inEn = /\/en(\/|$)/.test(location.pathname);
-      if (want === "en" && !inEn) location.replace("en/" + location.hash);
-      if (want === "vi" && inEn) location.replace("../" + location.hash);
-    })();
-  </script>
+  <script src="js/app/locale.js"></script>
 </head>
 <body class="vnciv">
   <noscript><div class="nojs"><div>
@@ -74,9 +62,8 @@
   <aside id="rail" aria-label="Điều hướng">
     <div class="search" role="search">
       <span class="search-ic" aria-hidden="true"></span>
-      <input id="search-input" type="search" placeholder="Tìm đô thị và tỉnh, thành phố" autocomplete="off" spellcheck="false"
+      <input id="search-input" type="search" placeholder="Tìm kiếm" autocomplete="off" spellcheck="false"
         role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Tìm đô thị và tỉnh, thành phố">
-      <kbd class="search-kbd" aria-hidden="true">/</kbd>
     </div>
     <div id="lens-area">
       <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Chọn lớp bản đồ"></div>

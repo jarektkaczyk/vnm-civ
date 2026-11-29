@@ -1,3 +1,4 @@
+import { UI_FONT } from "../typography.js";
 // Share popover: copy a link to the current view, or download a 1600x900 PNG of it with a caption strip.
 import { drawIcon, hasIcon } from "../icons.js";
 import { icon } from "../ui/icon.js";
@@ -28,8 +29,8 @@ export function siteLabel() {
 export const IMG_W = 1600;
 export const IMG_H = 900;
 export const CAPTION_H = 118;
-const SERIF = '"Be Vietnam Pro", "Segoe UI", system-ui, sans-serif';
-const SANS = '-apple-system, "Segoe UI", system-ui, sans-serif';
+const SERIF = UI_FONT;
+const SANS = UI_FONT;
 const CREDIT = t("Map data \u00a9 OpenStreetMap contributors");
 
 async function copyText(text) {

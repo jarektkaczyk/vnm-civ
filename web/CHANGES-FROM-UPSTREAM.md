@@ -46,3 +46,9 @@ VNciv là bản fork của [vnm-civ](https://github.com/jarektkaczyk/vnm-civ) (M
 ## Lens count / Số lớp
 
 39 map lenses: 25 yearbook, 9 PCI sub-indices, 1 PCI ranking group, 4 hex layers (population, land cover, elevation, typhoons). Plus the national defence panel, which is not a lens.
+
+## Responsive polish / Tinh chỉnh giao diện
+
+- **Typography / Kiểu chữ.** SVN-Product Sans replaces Be Vietnam Pro. The four supplied faces are self-hosted as WOFF2, and the regular face is preloaded. The map waits for the fonts before measuring or drawing text. Province labels use the shared size scale and show full names as space permits.
+- **Navigation / Điều hướng.** The search field moves into the header on phones and tablets and retains its translated hint and magnifier. The bottom toolbar uses equal touch targets and snaps as it scrolls. On desktop, the active thematic lens has its own visual treatment and the layer menu reports the toggle count through its accessible label. The capital marker is a simple diamond.
+- **Cards / Thẻ.** KPI cards, legend controls and province rows use consistent spacing. In the mobile province sheet, a metric label takes the full row, with the province value below it and the national comparison aligned to the right. The header and toolbar account for device safe areas.
