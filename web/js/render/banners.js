@@ -25,17 +25,17 @@ import { isCapital } from "../world.js";
 import { num } from "../i18n.js";
 import { cityIsDot } from "./art/city.js";
 
-const SERIF = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
-const SANS = "-apple-system, system-ui, sans-serif";
+const SERIF = '"Be Vietnam Pro", sans-serif';
+const SANS = '"Be Vietnam Pro", sans-serif';
 
 // Two layouts: the full plate, and a compact one for the national view where plates crowd each other.
 const LAYOUTS = {
   full: {
-    name: "full", h: 22, bigPx: 12.5, big: `600 12.5px ${SERIF}`, small: `600 9.6px ${SERIF}`, pop: `700 10.5px ${SANS}`,
+    name: "full", h: 28, bigPx: 14, big: `600 14px ${SERIF}`, small: `600 12px ${SERIF}`, pop: `700 12px ${SANS}`,
     capMin: 32, spec: 18, star: 10, chev: 7, yieldH: 17, yieldIcon: 12, yieldFont: `600 10px ${SANS}`, yieldGap: 13,
   },
   compact: {
-    name: "compact", h: 18, bigPx: 11, big: `600 11px ${SERIF}`, small: `600 8.4px ${SERIF}`, pop: `700 9.5px ${SANS}`,
+    name: "compact", h: 24, bigPx: 12, big: `600 12px ${SERIF}`, small: `600 12px ${SERIF}`, pop: `700 12px ${SANS}`,
     capMin: 27, spec: 14, star: 8.5, chev: 6, yieldH: 15, yieldIcon: 11, yieldFont: `600 9px ${SANS}`, yieldGap: 11,
   },
 };
@@ -563,8 +563,15 @@ function badgeFor(badges, city) {
 
 /** Population floor for a hex radius in screen px: national view shows the big metros, close zoom everything. */
 function popFloor(Rpx) {
-  // Polish towns: the national view shows the cities of about 100K+, close zoom every town.
-  return Rpx < 5 ? 5e5 : Rpx < 8 ? 2e5 : Rpx < 14 ? 9e4 : Rpx < 24 ? 5e4 : Rpx < 40 ? 2e4 : Rpx < 70 ? 8e3 : 0;
+  // Overview keeps the large cities. Former-province town names stay hidden until the map is close.
+  return Rpx < 6 ? 8e5 : Rpx < 10 ? 4e5 : Rpx < 16 ? 1.5e5 : Rpx < 28 ? 6e4 : Rpx < 48 ? 2.5e4 : 0;
+}
+
+function formerProvinceNames(w) {
+  if (w._formerNames) return w._formerNames;
+  const current = new Set((w.raw.states || []).map((s) => s.name));
+  w._formerNames = new Set((w.raw.counties || []).map((c) => c.name).filter((n) => n && !current.has(n)));
+  return w._formerNames;
 }
 
 /**
@@ -610,6 +617,8 @@ export function drawBanners(ctx, cam, w, state, yields, nation = state.nation) {
     if (!pinned) {
       if (city === sel) continue; // already placed
       if (city.population < minPop || shown >= budget) break; // cities are sorted by population
+      // A town that still carries a pre-merger province name is not labelled until the map is close.
+      if (Rpx < 22 && city !== hov && formerProvinceNames(w).has(city.name)) continue;
     }
     if (city.cell == null) continue;
     const [sx, sy] = cam.toScreen(grid.cx(city.cell), grid.cy(city.cell));

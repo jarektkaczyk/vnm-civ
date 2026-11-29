@@ -31,7 +31,7 @@ export function yieldGrid(nation, yields, ranks = null, rankOf = 0) {
 }
 
 // One "value ^ Vietnam value" row. higherIsGood: true / false / null (neutral).
-export function statRow(ic, fallback, label, v, nv, fmt, higherIsGood) {
+export function statRow(ic, fallback, label, v, nv, fmt, higherIsGood, note = "") {
   let cmp = "";
   if (v != null && nv != null && nv !== 0) {
     const ratio = v / nv;
@@ -40,17 +40,17 @@ export function statRow(ic, fallback, label, v, nv, fmt, higherIsGood) {
     const arrow = Math.abs(ratio - 1) < 0.03 ? "\u2248" : ratio > 1 ? "\u25b2" : "\u25bc";
     cmp = `<span class="cmp ${cls}">${arrow} VN ${fmt(nv)}</span>`;
   }
-  return `<div class="stat-row"><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label)}</span><span><b>${fmt(v)}</b>${cmp}</span></div>`;
+  return `<div class="stat-row"${note ? ` title="${esc(note)}"` : ""}><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label)}</span><span><b>${fmt(v)}</b>${cmp}</span>${note ? `<span class="stat-note">${esc(note)}</span>` : ""}</div>`;
 }
 
 // Prosperity rows of a province (NSO yearbook 2025); a row whose value is missing is left out.
 export function amenities(o, n) {
-  const row = (ic, fb, label, v, nv, fmt, good) => (v == null ? "" : statRow(ic, fb, label, v, nv, fmt, good));
+  const row = (ic, fb, label, v, nv, fmt, good, note) => (v == null ? "" : statRow(ic, fb, label, v, nv, fmt, good, note));
   return `
     ${row("l-income", "\u{1f4b0}", t("GRDP per person"), o.gdp_per_capita, n.gdp_per_capita, money, true)}
     ${row("l-income", "\u{1f4b5}", t("Monthly income per person"), o.income, n.income, (x) => (x == null ? "\u2013" : t("{value}/mo", { value: money(x) })), true)}
     ${row("unemployment", "\u{1f610}", t("Unemployment"), o.unemployment, n.unemployment, (x) => pct(x), false)}
-    ${row("l-poverty", "\u{1f4c9}", t("Poverty rate"), o.poverty, n.poverty, (x) => pct(x), false)}
+    ${row("l-poverty", "\u{1f4c9}", t("Poverty rate"), o.poverty, n.poverty, (x) => pct(x, 1), false, t("Table PL 173, one decimal. A printed zero is the published figure, not missing data."))}
     ${row("l-degrees", "\u{1f393}", t("Human Development Index"), o.hdi, n.hdi, (x) => (x == null ? "\u2013" : num(x, 3)), true)}
     ${row("l-people", "\u2764\ufe0f", t("Life expectancy"), o.life_expectancy, n.life_expectancy, (x) => (x == null ? "\u2013" : t("{n} years", { n: num(x, 1) })), true)}`;
 }

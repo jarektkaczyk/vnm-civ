@@ -291,7 +291,7 @@ export function createModes(app) {
 export function createUi(app, { toast, onLayout }) {
   const docks = { left: null, right: null };
   const widths = { left: 0, right: 0 };
-  const isPhone = () => matchMedia("(max-width: 700px)").matches;
+  const isPhone = () => matchMedia("(max-width: 768px)").matches;
 
   const open = { left: false, right: false };
   function layout() {
@@ -299,7 +299,9 @@ export function createUi(app, { toast, onLayout }) {
     for (const side of ["left", "right"]) {
       const el = docks[side];
       const isOpen = !!(el && !el.hidden);
-      const wpx = isOpen && !isPhone() ? Math.round(el.getBoundingClientRect().width) : 0;
+      // Left docks start beside the rail, so the covered inset is their right edge, not their own width.
+      const rect = isOpen ? el.getBoundingClientRect() : null;
+      const wpx = rect && !isPhone() ? Math.round(side === "left" ? rect.right : rect.width) : 0;
       // Phones report width 0 (docks are bottom sheets), so opening / closing counts as a change too.
       if (wpx !== widths[side] || isOpen !== open[side]) changed = true;
       widths[side] = wpx;
@@ -339,7 +341,7 @@ export function createUi(app, { toast, onLayout }) {
   }
 
   function addTopButton({ id, icon: ic, label = "", onClick, title = "" } = {}) {
-    const host = document.querySelector("#topbar .tb-buttons");
+    const host = document.querySelector(".tb-buttons");
     if (!host) return null;
     if (id) document.getElementById(id)?.remove();
     const b = document.createElement("button");

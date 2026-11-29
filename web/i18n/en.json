@@ -970,5 +970,8 @@
  "{n} workers": "{n} workers",
  "{n} yrs": "{n} yrs",
  "{text} ({n} hexes)": "{text} ({n} hexes)",
- "Ranks the {n} provinces; {outside} residents are in the national total but not ranked.": "Ranks the {n} provinces; {outside} residents are in the national total but not ranked."
+ "Ranks the {n} provinces; {outside} residents are in the national total but not ranked.": "Ranks the {n} provinces; {outside} residents are in the national total but not ranked.",
+ "Table PL 173, one decimal. A printed zero is the published figure, not missing data.": "Table PL 173, one decimal. A printed zero is the published figure, not missing data.",
+ "vnciv": "vnciv",
+ "Điều hướng": "Navigation"
 }

@@ -105,6 +105,10 @@ def province_values(tables: dict[int, dict]) -> dict[str, dict[str, float | None
         vals = {}
         for code, row in codes.items():
             raw = last(row, col)
+            # Table PL 110 prints a blank where natural forest is zero. The coverage rate stays the
+            # rightmost number, so a 3-figure row is total, planted, coverage — not a missing rate.
+            if lid == "forest_cover" and raw is None and row and len(row) >= 3:
+                raw = row[-1]
             if lid == "urban_share":
                 p = last(pop["provinces"].get(code), -1)
                 raw = None if raw is None or not p else raw / p * 100

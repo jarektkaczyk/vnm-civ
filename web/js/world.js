@@ -141,17 +141,14 @@ function landRGB(w, i) {
 }
 
 function terrainRGB(w, i) {
-  const { elev, owner } = w.raw;
+  const { owner } = w.raw;
   const wt = w.water[i];
-  if (wt) {
-    const base = w.waterRGB[wt] || w.waterRGB[1];
-    if (wt === 1) return mix(base, OCEAN_DEEP, Math.min(1, Math.max(0, -elev[i] / 4000)));
-    if (wt === 2) return shade(base, Math.max(-0.08, Math.min(0.06, (elev[i] + 100) / 1500)));
-    return base;
-  }
+  // Flat atlas: one sea colour, land cover without hillshade noise.
+  if (wt === 3) return [176, 210, 214];
+  if (wt) return [214, 230, 234];
   let c = landRGB(w, i);
-  c = shade(c, (hash01(i, 7) - 0.5) * 0.08 + w.shadeK[i]);
-  if (owner[i] === FOREIGN) c = mix(shade(desaturate(c, 0.6), -0.3), [70, 82, 96], 0.25); // fog of war
+  c = mix(c, [244, 246, 240], 0.42);
+  if (owner[i] === FOREIGN) c = mix(c, [226, 230, 232], 0.55);
   return c;
 }
 
@@ -201,7 +198,7 @@ export function applyLens(w, lens, band = null) {
         c = mix(desaturate(c, 0.92), DIM_RGB, 0.66);
         dim[i] = 1;
       }
-      rgb[i] = shade(c, w.shadeK[i] * 0.6);
+      rgb[i] = c;
     }
   }
   w.rgb = rgb;

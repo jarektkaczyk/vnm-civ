@@ -8,6 +8,9 @@
   <meta name="description" content="VNciv: bản đồ lục giác của 34 tỉnh, thành phố hiện nay. Mọi con số có nguồn. Tiếng Việt là mặc định.">
   <!-- Absolute URLs repeat SITE_URL from js/app/share.js and pipeline/build/pages.py: change them together. The Vietnamese page
        (pages.py) swaps canonical, og:url and the locale. og-image.jpg is a 1200x630 render of the home view. -->
+  <link rel="preload" href="fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/be-vietnam-pro-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/be-vietnam-pro-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="https://vnciv.orangecloud.vn/">
   <link rel="alternate" hreflang="vi" href="https://vnciv.orangecloud.vn/">
   <link rel="alternate" hreflang="en" href="https://vnciv.orangecloud.vn/en/">
@@ -58,44 +61,48 @@
     })();
   </script>
 </head>
-<body>
+<body class="vnciv">
   <noscript><div class="nojs"><div>
     <h1>VNciv</h1>
     <p>Bản đồ lục giác của 34 tỉnh, thành phố hiện nay. Mọi con số có nguồn. Trang này cần JavaScript.</p>
   </div></div></noscript>
   <header id="topbar">
-    <div class="brand" title="VNciv"><svg class="brand-emblem" aria-hidden="true" viewBox="0 0 64 64" width="28" height="28"><rect x="6" y="6" width="52" height="52" rx="14" fill="#102033"/><path d="M32 14 48 23v18L32 50 16 41V23z" fill="none" stroke="#3dd6c6" stroke-width="2.4"/><path d="M32 22v20M24 28l8-6 8 6" fill="none" stroke="#7eb6ff" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-words"><span class="brand-text">VNciv</span><i class="brand-tag">34 tỉnh, thành phố</i></span></div>
-    <div id="yields" class="yields" aria-label="Số liệu cả nước"></div>
+    <div class="brand" title="VNciv"><svg class="brand-emblem" aria-hidden="true" viewBox="0 0 64 64" width="36" height="36"><rect width="64" height="64" rx="16" fill="#12343a"/><path d="M18 40 32 16l14 24H18z" fill="none" stroke="#f4f7f2" stroke-width="3"/><circle cx="32" cy="34" r="4" fill="#e26d4a"/></svg><span class="brand-words"><span class="brand-text">vnciv</span><i class="brand-tag">34 tỉnh, thành phố</i></span></div>
     <div class="spacer"></div>
+    <nav id="lang-switch" class="lang-switch" aria-label="Ngôn ngữ"><a href="./" hreflang="vi" lang="vi" data-lang="vi" aria-current="page">VI</a><a href="en/" hreflang="en" lang="en" data-lang="en">EN</a></nav>
+  </header>
+  <aside id="rail" aria-label="Điều hướng">
     <div class="search" role="search">
       <span class="search-ic" aria-hidden="true"></span>
       <input id="search-input" type="search" placeholder="Tìm đô thị và tỉnh, thành phố" autocomplete="off" spellcheck="false"
         role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Tìm đô thị và tỉnh, thành phố">
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
     </div>
-    <div id="turn" class="turn"></div>
-    <div class="tb-buttons">
+    <div id="lens-area">
+      <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Chọn lớp bản đồ"></div>
+      <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Lớp bản đồ">
+        <div id="lens-quick" class="lens-quick"></div>
+        <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
+        <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Resources on tiles (R)" title="Show or hide resources on tiles (R)" hidden></button>
+      </div>
+    </div>
+    <div class="rail-tools tb-buttons">
       <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Chia sẻ khung nhìn này" title="Chia sẻ: sao chép liên kết hoặc tải ảnh"></button>
       <button id="btn-help" class="btn btn-icon" aria-label="Phím tắt và chuột" title="Trợ giúp (?)"></button>
       <button id="btn-pedia" class="btn" aria-label="Mở Bách khoa dữ liệu" title="Mỗi con số nghĩa là gì và lấy từ đâu"></button>
     </div>
-    <nav id="lang-switch" class="lang-switch" aria-label="Ngôn ngữ"><a href="./" hreflang="vi" lang="vi" data-lang="vi" aria-current="page">VI</a><a href="en/" hreflang="en" lang="en" data-lang="en">EN</a></nav>
-  </header>
+  </aside>
+  <div id="scorecard" aria-label="Số liệu cả nước">
+    <div id="yields" class="kpi-row yields"></div>
+    <div id="turn" class="turn" hidden></div>
+  </div>
 
   <canvas id="map" role="img" aria-label="Bản đồ lục giác Việt Nam"></canvas>
 
   <div id="tooltip" class="tooltip" hidden></div>
   <aside id="city-panel" class="panel" hidden role="region" aria-label="Details"></aside>
 
-  <div id="lens-area">
-    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Chọn lớp bản đồ"></div>
-    <div id="legend" class="panel legend" hidden role="group" aria-label="Chú giải lớp bản đồ"></div>
-    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Lớp bản đồ">
-      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Resources on tiles (R)" title="Show or hide resources on tiles (R)" hidden></button>
-      <div id="lens-quick" class="lens-quick"></div>
-      <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
-    </div>
-  </div>
+  <div id="legend" class="panel legend" hidden role="group" aria-label="Chú giải lớp bản đồ"></div>
 
   <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Minimap: click to jump" role="img"></canvas></div>
   <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="Show the minimap"></button>

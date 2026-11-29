@@ -12,7 +12,7 @@
 //   frameIfHidden(app, box, k)    frameBox when more than k (default 30%) of the box is hidden
 import { fin } from "./util.js";
 
-const isPhone = () => matchMedia("(max-width: 700px)").matches;
+const isPhone = () => matchMedia("(max-width: 768px)").matches;
 
 export function mapArea(app) {
   const cam = app.cam;

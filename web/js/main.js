@@ -56,7 +56,7 @@ const CACHE_MARGIN = 160; // css px of map rendered beyond each edge of the view
 const PAN_LEAD = 0.6; // a pan that runs off the cache re-renders it shifted this share of the margin ahead
 const DOUBLE_MS = 260;
 const SELECT_ANIM_MS = 33; // ~30 fps while a state's border highlight animates
-const isMobile = () => matchMedia("(max-width: 700px)").matches;
+const isMobile = () => matchMedia("(max-width: 768px)").matches;
 
 async function main() {
   initLangSwitch(); // before the data loads, so the EN | PL links keep the view from the first click
@@ -275,7 +275,9 @@ async function main() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // Plates of cities beside an open dock stay clear of it (desktop docks only; phones use a bottom sheet).
     const d = isMobile() ? null : dockState();
-    state.bannerBounds = d && d.open ? { x0: d.l, x1: cam.w - d.r } : null;
+    const rail = document.getElementById("rail");
+    const railW = rail && !isMobile() ? rail.getBoundingClientRect().width : 0;
+    state.bannerBounds = { x0: Math.max(railW, d && d.open ? d.l : 0), x1: cam.w - (d && d.open ? d.r : 0) };
     hits = drawBanners(ctx, cam, w, state, bannerYields, nation);
     if (overlays.length) drawOverlays(ctx, cam, overlays, app, { dpr, zMin: 100 });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -469,15 +471,24 @@ async function main() {
     requestDraw();
   }
   // `docks`: true = the docks as they are now, false = none, or a dockState()-shaped object.
+  const cssPx = (name, fallback) => {
+    const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
+    return Number.isFinite(v) ? v : fallback;
+  };
   function visibleArea(panelOpen = panelShown(), docks = true) {
     const d = docks === true ? dockState() : docks || NO_DOCKS;
+    const top = cssPx("--topbar-h", TOPBAR_H);
+    const score = cssPx("--score-h", 96);
     if (isMobile()) {
       const sheet = panelOpen || d.open;
-      return { x0: 0, y0: TOPBAR_H, x1: cam.w, y1: sheet ? cam.h * 0.45 : cam.h - 56 };
+      const bar = 76;
+      return { x0: 0, y0: top, x1: cam.w, y1: sheet ? cam.h * 0.38 : cam.h - bar - score - 12 };
     }
-    const dl = d.l, dr = d.r;
-    const x1 = cam.w - dr - (panelOpen && cam.w > 760 ? PANEL_W : 0);
-    return { x0: Math.min(dl, x1 - 100), y0: TOPBAR_H, x1, y1: cam.h };
+    const rail = cssPx("--rail-w", 248);
+    const dl = Math.max(d.l, rail);
+    const dr = d.r;
+    const x1 = cam.w - dr - (panelOpen && cam.w > 900 ? 420 : 0);
+    return { x0: Math.min(dl, Math.max(0, x1 - 160)), y0: top, x1, y1: cam.h - score - 20 };
   }
 
   // Fly so that world point (x, y) lands in the middle of the visible area at scale s.
