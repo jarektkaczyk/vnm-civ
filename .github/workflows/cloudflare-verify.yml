@@ -38,8 +38,7 @@ jobs:
           print(f"::notice title=Public response::{status} from {urlsplit(url).hostname or 'no final host'}")
           headers = p.joinpath("headers").read_text(errors="replace") if p.joinpath("headers").exists() else ""
           for key in ("server", "cf-mitigated", "cf-cache-status", "via"):
-              values = re.findall(rf"^{key}:\s*([^
-]+)", headers, re.M | re.I)
+              values = re.findall(rf"^{key}:\s*([^\r\n]+)", headers, re.M | re.I)
               if values:
                   print(f"::notice title=Public response {key}::{values[-1][:90]}")
           body = p.joinpath("site").read_text(errors="replace") if p.joinpath("site").exists() else ""
